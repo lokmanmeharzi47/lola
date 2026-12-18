@@ -54,6 +54,7 @@ export interface InternationalEdition {
   nativeLabel: string;
   editionTitle: string;
   authorByline: string;
+  coverAvif?: string;
   coverWebp?: string;
   coverJpg?: string;
   synopsis: LocalizedText;

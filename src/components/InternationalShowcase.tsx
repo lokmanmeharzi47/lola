@@ -48,8 +48,9 @@ export function InternationalShowcase({
 
   const edition = data.editions[selectedEditionLang];
   const visibleFormats = BOOK_FORMATS.map((id) => edition.formats[id]);
-  const coverWebp = edition.coverWebp ?? "/assets/books/arousset-el-kasba.webp";
-  const coverJpg = edition.coverJpg ?? "/assets/books/arousset-el-kasba.jpg";
+  const coverAvif = edition.coverAvif;
+  const coverWebp = edition.coverWebp ?? "/assets/books/arousset-el-kasba-kdp-ar.webp";
+  const coverJpg = edition.coverJpg ?? "/assets/books/arousset-el-kasba-kdp-ar.jpg";
 
   return (
     <section
@@ -76,14 +77,16 @@ export function InternationalShowcase({
         <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12">
           {/* Book Cover */}
           <div className="flex justify-center md:col-span-4">
-            <div className="relative aspect-[3/4] w-56 overflow-hidden rounded-2xl border border-gold-400/35 bg-obsidian-950 sm:w-64">
-              <picture className="block h-full w-full">
+            <div className="relative aspect-[5/8] w-52 overflow-hidden rounded-2xl bg-transparent sm:w-60">
+              <picture key={edition.lang} className="block h-full w-full">
+                {coverAvif && <source srcSet={coverAvif} type="image/avif" />}
                 <source srcSet={coverWebp} type="image/webp" />
                 <img
                   src={coverJpg}
                   alt={edition.editionTitle}
-                  width={480}
-                  height={640}
+                  width={450}
+                  height={720}
+                  decoding="async"
                   className="h-full w-full object-cover"
                 />
               </picture>
@@ -161,7 +164,6 @@ export function InternationalShowcase({
                   className="mt-0.5 h-4 w-4 shrink-0 text-gold-400"
                   aria-hidden="true"
                 />
-                <span>{edition.kdpNote[lang]}</span>
               </div>
             )}
           </div>

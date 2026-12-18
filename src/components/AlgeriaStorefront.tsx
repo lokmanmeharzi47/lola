@@ -52,9 +52,9 @@ export function AlgeriaStorefront({
         </p>
       </div>
 
-      {/* Main Split: Books Grid + Sticky Checkout Panel */}
+      {/* Main Split: Books Grid (2 columns on mobile & tablet) + Sticky Checkout Panel */}
       <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-7 xl:col-span-8">
+        <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:col-span-7 xl:col-span-8">
           {catalog.map((book) => (
             <BookCard
               key={book.id}

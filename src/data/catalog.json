@@ -25,8 +25,8 @@
     "priceDzd": 1200,
     "available": true,
     "bestSeller": true,
-    "coverWebp": "/assets/books/arousset-el-kasba.webp",
-    "coverJpg": "/assets/books/arousset-el-kasba.jpg",
+    "coverWebp": "/assets/books/arousset-el-kasba.webp?v=2",
+    "coverJpg": "/assets/books/arousset-el-kasba.jpg?v=2",
     "pages": 240
   },
   {
@@ -55,8 +55,8 @@
     "priceDzd": 1000,
     "available": true,
     "bestSeller": true,
-    "coverWebp": "/assets/books/rechaa.webp",
-    "coverJpg": "/assets/books/rechaa.jpg",
+    "coverWebp": "/assets/books/rechaa.webp?v=2",
+    "coverJpg": "/assets/books/rechaa.jpg?v=2",
     "pages": 180
   },
   {
@@ -85,8 +85,8 @@
     "priceDzd": 1000,
     "available": true,
     "bestSeller": false,
-    "coverWebp": "/assets/books/al-jinn.webp",
-    "coverJpg": "/assets/books/al-jinn.jpg",
+    "coverWebp": "/assets/books/al-jinn.webp?v=2",
+    "coverJpg": "/assets/books/al-jinn.jpg?v=2",
     "pages": 210
   },
   {
@@ -115,8 +115,8 @@
     "priceDzd": 1600,
     "available": false,
     "bestSeller": false,
-    "coverWebp": "/assets/books/melikana.webp",
-    "coverJpg": "/assets/books/melikana.jpg",
+    "coverWebp": "/assets/books/melikana.webp?v=2",
+    "coverJpg": "/assets/books/melikana.jpg?v=2",
     "pages": 320
   },
   {
@@ -145,8 +145,8 @@
     "priceDzd": 1000,
     "available": false,
     "bestSeller": false,
-    "coverWebp": "/assets/books/dinator.webp",
-    "coverJpg": "/assets/books/dinator.jpg",
+    "coverWebp": "/assets/books/dinator.webp?v=2",
+    "coverJpg": "/assets/books/dinator.jpg?v=2",
     "pages": 224
   }
 ]

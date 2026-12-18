@@ -148,7 +148,13 @@ describe("Amazon KDP URL generation across 3 languages × 3 formats × 14 countr
       expect(link.querySelector("svg")).not.toBeNull();
     }
 
-    // Close modal & switch to English edition -> all 3 formats available + English cover shown
+    // Default French edition displays the French KDP cover
+    expect(screen.getByAltText("La Mariée de la Casbah")).toHaveAttribute(
+      "src",
+      "/assets/books/arousset-el-kasba-kdp-fr.jpg"
+    );
+
+    // Close modal & switch to English edition -> all 3 formats available + English KDP cover shown
     fireEvent.keyDown(window, { key: "Escape" });
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 
@@ -156,11 +162,15 @@ describe("Amazon KDP URL generation across 3 languages × 3 formats × 14 countr
     expect(screen.getAllByRole("button", { name: /Buy on Amazon/i })).toHaveLength(3);
     expect(screen.getByAltText("The Bride of the Casbah")).toHaveAttribute(
       "src",
-      "/assets/books/arousset-el-kasba-en.jpg"
+      "/assets/books/arousset-el-kasba-kdp-en.jpg"
     );
 
-    // Switch to Arabic edition -> Kindle only (1 Buy on Amazon button)
+    // Switch to Arabic edition -> Kindle only + Arabic KDP cover shown
     fireEvent.click(screen.getByRole("tab", { name: "العربية" }));
     expect(screen.getAllByRole("button", { name: /Buy on Amazon/i })).toHaveLength(1);
+    expect(screen.getByAltText("عروسة القصبة")).toHaveAttribute(
+      "src",
+      "/assets/books/arousset-el-kasba-kdp-ar.jpg"
+    );
   });
 });

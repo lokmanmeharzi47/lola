@@ -319,12 +319,27 @@ async function extractBookCovers() {
     },
   ];
 
-  const coverW = 480;
-  const coverH = 640;
-  console.log("\n--- Optimized Book Covers (480x640) ---");
+  const coverW = 420;
+  const coverH = 600;
+  console.log("\n--- Optimized Full-Bleed Book Covers (420x600, background removed) ---");
+
+  // Exact pixel-verified book cover bounds [left, top, width, height] inside each 1086x1448 studio mockup
+  // Inset slightly inside the 3D outer edge so zero cream background or drop-shadow fringe remains.
+  const coverCrops = {
+    "arousset-el-kasba": { left: 190, top: 156, width: 702, height: 1012 },
+    rechaa: { left: 178, top: 155, width: 721, height: 1051 },
+    "al-jinn": { left: 176, top: 155, width: 725, height: 1048 },
+    melikana: { left: 133, top: 149, width: 806, height: 1155 },
+    dinator: { left: 134, top: 149, width: 808, height: 1153 },
+    "el-mutamarid-x": { left: 183, top: 159, width: 713, height: 1015 },
+    "el-mutamarid-1": { left: 134, top: 148, width: 807, height: 1151 },
+    "el-mutamarid-2": { left: 129, top: 154, width: 812, height: 1156 },
+    "el-mutamarid-3": { left: 132, top: 147, width: 807, height: 1157 },
+    "al-mushannaq": { left: 134, top: 151, width: 807, height: 1152 },
+    "sigara-afdal-min-wajhik": { left: 129, top: 150, width: 813, height: 1158 },
+  };
 
   const extraCoverSlugs = [
-    "arousset-el-kasba-en",
     "el-mutamarid-x",
     "el-mutamarid-trilogy-pack",
     "el-mutamarid-1",
@@ -332,6 +347,12 @@ async function extractBookCovers() {
     "el-mutamarid-3",
     "al-mushannaq",
     "sigara-afdal-min-wajhik",
+  ];
+
+  const kdpCoverSlugs = [
+    "arousset-el-kasba-kdp-ar",
+    "arousset-el-kasba-kdp-fr",
+    "arousset-el-kasba-kdp-en",
   ];
 
   const findCoverSource = (slug) => {
@@ -342,14 +363,143 @@ async function extractBookCovers() {
     return null;
   };
 
+  /**
+   * Builds a clean cropped single-book cover pipeline with zero studio background.
+   */
+  const buildCleanBookPipeline = async (slug, sourcePath) => {
+    const meta = await sharp(sourcePath).metadata();
+    const crop = coverCrops[slug];
+    let pipeline = sharp(sourcePath);
+
+    if (
+      crop &&
+      meta.width &&
+      meta.height &&
+      crop.left + crop.width <= meta.width &&
+      crop.top + crop.height <= meta.height
+    ) {
+      pipeline = pipeline.extract(crop);
+    }
+
+    return pipeline
+      .resize(coverW, coverH, { fit: "cover", position: "center" })
+      .sharpen({ sigma: 0.6 });
+  };
+
+  /**
+   * Removes the white studio backdrop around the 3-book El Mutamarid Trilogy Pack
+   * using edge-connected flood-fill so the 3 overlapping books float cleanly without a white box.
+   */
+  const buildTransparentPackAssets = async (sourcePath) => {
+    const { data, info } = await sharp(sourcePath)
+      .extract({ left: 32, top: 274, width: 1022, height: 874 })
+      .ensureAlpha()
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+
+    const w = info.width;
+    const h = info.height;
+    const visited = new Uint8Array(w * h);
+    const queue = new Int32Array(w * h);
+    let head = 0;
+    let tail = 0;
+
+    // Seed all 4 border pixels (outer studio white/light-grey drop shadow)
+    const isStudioBg = (idx) => {
+      const p = idx * 4;
+      const r = data[p];
+      const g = data[p + 1];
+      const b = data[p + 2];
+      const max = Math.max(r, g, b);
+      const min = Math.min(r, g, b);
+      // Light neutral grey/white studio background & soft grey studio shadow (low saturation + bright)
+      return max - min <= 18 && min >= 205;
+    };
+
+    const enqueue = (x, y) => {
+      const idx = y * w + x;
+      if (visited[idx] || !isStudioBg(idx)) return;
+      visited[idx] = 1;
+      queue[tail++] = idx;
+    };
+
+    for (let x = 0; x < w; x += 1) {
+      enqueue(x, 0);
+      enqueue(x, h - 1);
+    }
+    for (let y = 0; y < h; y += 1) {
+      enqueue(0, y);
+      enqueue(w - 1, y);
+    }
+
+    while (head < tail) {
+      const idx = queue[head++];
+      data[idx * 4 + 3] = 0;
+      const x = idx % w;
+      const y = (idx - x) / w;
+      if (x > 0) enqueue(x - 1, y);
+      if (x + 1 < w) enqueue(x + 1, y);
+      if (y > 0) enqueue(x, y - 1);
+      if (y + 1 < h) enqueue(x, y + 1);
+    }
+
+    // Softly feather 1px halo along transparent edges
+    for (let y = 1; y < h - 1; y += 1) {
+      for (let x = 1; x < w - 1; x += 1) {
+        const idx = y * w + x;
+        if (data[idx * 4 + 3] === 0) continue;
+        const hasTransparentNeighbor =
+          data[(idx - 1) * 4 + 3] === 0 ||
+          data[(idx + 1) * 4 + 3] === 0 ||
+          data[(idx - w) * 4 + 3] === 0 ||
+          data[(idx + w) * 4 + 3] === 0;
+        if (hasTransparentNeighbor) {
+          const p = idx * 4;
+          if (Math.min(data[p], data[p + 1], data[p + 2]) > 170) {
+            data[p + 3] = 0;
+          }
+        }
+      }
+    }
+
+    const packWebp = path.join(BOOKS_OUT_DIR, "el-mutamarid-trilogy-pack.webp");
+    const packJpg = path.join(BOOKS_OUT_DIR, "el-mutamarid-trilogy-pack.jpg");
+
+    const trimmed = await sharp(data, {
+      raw: { width: w, height: h, channels: 4 },
+    })
+      .trim()
+      .png()
+      .toBuffer();
+
+    await sharp(trimmed)
+      .resize(coverW, coverH, {
+        fit: "contain",
+        background: { r: 0, g: 0, b: 0, alpha: 0 },
+      })
+      .webp({ quality: 86, alphaQuality: 90 })
+      .toFile(packWebp);
+
+    await sharp(trimmed)
+      .resize(coverW, coverH, {
+        fit: "contain",
+        background: { r: 14, g: 10, b: 16, alpha: 1 },
+      })
+      .flatten({ background: { r: 14, g: 10, b: 16 } })
+      .jpeg({ quality: 85, mozjpeg: true, progressive: true })
+      .toFile(packJpg);
+
+    console.log(
+      `  el-mutamarid-trilogy-pack -> WebP: ${formatKb(fs.statSync(packWebp).size)} | JPG: ${formatKb(fs.statSync(packJpg).size)}`
+    );
+  };
+
   for (const book of books) {
     const cleanOverride = findCoverSource(book.slug);
     let base;
 
     if (cleanOverride) {
-      base = sharp(cleanOverride)
-        .resize(coverW, coverH, { fit: "cover", position: "center" })
-        .sharpen({ sigma: 0.6 });
+      base = await buildCleanBookPipeline(book.slug, cleanOverride);
     } else {
       const warped = warpPerspective(
         data,
@@ -371,8 +521,8 @@ async function extractBookCovers() {
     const webpPath = path.join(BOOKS_OUT_DIR, `${book.slug}.webp`);
     const jpgPath = path.join(BOOKS_OUT_DIR, `${book.slug}.jpg`);
 
-    await base.clone().webp({ quality: 84 }).toFile(webpPath);
-    await base.clone().jpeg({ quality: 84, mozjpeg: true, progressive: true }).toFile(jpgPath);
+    await base.clone().webp({ quality: 85 }).toFile(webpPath);
+    await base.clone().jpeg({ quality: 85, mozjpeg: true, progressive: true }).toFile(jpgPath);
 
     console.log(
       `  ${book.slug} -> WebP: ${formatKb(fs.statSync(webpPath).size)} | JPG: ${formatKb(fs.statSync(jpgPath).size)}`
@@ -383,18 +533,48 @@ async function extractBookCovers() {
     const source = findCoverSource(slug);
     if (!source) continue;
 
-    const base = sharp(source)
-      .resize(coverW, coverH, { fit: "cover", position: "center" })
-      .sharpen({ sigma: 0.6 });
+    if (slug === "el-mutamarid-trilogy-pack") {
+      await buildTransparentPackAssets(source);
+      continue;
+    }
 
+    const base = await buildCleanBookPipeline(slug, source);
     const webpPath = path.join(BOOKS_OUT_DIR, `${slug}.webp`);
     const jpgPath = path.join(BOOKS_OUT_DIR, `${slug}.jpg`);
 
-    await base.clone().webp({ quality: 84 }).toFile(webpPath);
-    await base.clone().jpeg({ quality: 84, mozjpeg: true, progressive: true }).toFile(jpgPath);
+    await base.clone().webp({ quality: 85 }).toFile(webpPath);
+    await base.clone().jpeg({ quality: 85, mozjpeg: true, progressive: true }).toFile(jpgPath);
 
     console.log(
       `  ${slug} -> WebP: ${formatKb(fs.statSync(webpPath).size)} | JPG: ${formatKb(fs.statSync(jpgPath).size)}`
+    );
+  }
+
+  // Exact 5:8 Amazon KDP covers (450x720) in AVIF, WebP, and JPG
+  const kdpW = 450;
+  const kdpH = 720;
+  console.log("\n--- Optimized Amazon KDP International Covers (450x720) ---");
+  for (const slug of kdpCoverSlugs) {
+    const source = findCoverSource(slug);
+    if (!source) continue;
+
+    const base = sharp(source)
+      .resize(kdpW, kdpH, { fit: "cover", position: "center" })
+      .sharpen({ sigma: 0.6 });
+
+    const avifPath = path.join(BOOKS_OUT_DIR, `${slug}.avif`);
+    const webpPath = path.join(BOOKS_OUT_DIR, `${slug}.webp`);
+    const jpgPath = path.join(BOOKS_OUT_DIR, `${slug}.jpg`);
+
+    await base.clone().avif({ quality: 62, effort: 6 }).toFile(avifPath);
+    await base.clone().webp({ quality: 84, effort: 6 }).toFile(webpPath);
+    await base
+      .clone()
+      .jpeg({ quality: 84, mozjpeg: true, progressive: true })
+      .toFile(jpgPath);
+
+    console.log(
+      `  ${slug} -> AVIF: ${formatKb(fs.statSync(avifPath).size)} | WebP: ${formatKb(fs.statSync(webpPath).size)} | JPG: ${formatKb(fs.statSync(jpgPath).size)}`
     );
   }
 }

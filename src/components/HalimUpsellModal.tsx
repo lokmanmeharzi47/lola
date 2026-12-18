@@ -207,12 +207,12 @@ export function HalimUpsellModal({
           </div>
         ) : (
           <>
-            {/* Scrollable Halim Books Container */}
+            {/* Scrollable Halim Books Container (2 columns on mobile & desktop) */}
             <div
               data-testid="halim-books-container"
-              className="flex-1 overflow-y-auto p-4 sm:p-6"
+              className="flex-1 overflow-y-auto p-3 sm:p-6"
             >
-              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5">
                 {availableHalimBooks.map((book) => {
                   const qty = qtyByBook.get(book.id) ?? 0;
                   const hasPhotoCover = Boolean(book.coverJpg);
@@ -221,7 +221,7 @@ export function HalimUpsellModal({
                     <article
                       key={book.id}
                       data-testid={`halim-book-${book.id}`}
-                      className={`flex flex-col justify-between rounded-xl border p-4 transition-colors ${
+                      className={`flex flex-col justify-between rounded-xl border p-2.5 transition-colors sm:p-4 ${
                         qty > 0
                           ? "border-crimson-500/60 bg-crimson-950/25"
                           : "border-gold-400/20 bg-obsidian-950/80 hover:border-gold-400/40"
@@ -229,17 +229,17 @@ export function HalimUpsellModal({
                     >
                       <div>
                         {/* Clean borderless labels & price row */}
-                        <div className="mb-2.5 flex flex-wrap items-center justify-between gap-1.5 text-xs">
-                          <div className="flex flex-wrap items-center gap-2.5">
+                        <div className="mb-2 flex flex-wrap items-center justify-between gap-1 text-[10px] sm:mb-2.5 sm:gap-1.5 sm:text-xs">
+                          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
                             {book.bestSeller && (
-                              <span className="inline-flex items-center gap-1 font-semibold text-crimson-400">
-                                <Sparkles className="h-3 w-3 text-gold-400" aria-hidden="true" />
+                              <span className="inline-flex items-center gap-0.5 font-semibold text-crimson-400 sm:gap-1">
+                                <Sparkles className="h-2.5 w-2.5 text-gold-400 sm:h-3 sm:w-3" aria-hidden="true" />
                                 <span>{t.catalog.bestSeller}</span>
                               </span>
                             )}
                             {book.savingsDzd && (
-                              <span className="text-success-accent inline-flex items-center gap-1 font-semibold">
-                                <Tag className="h-3 w-3" aria-hidden="true" />
+                              <span className="text-success-accent inline-flex items-center gap-0.5 font-semibold sm:gap-1">
+                                <Tag className="h-2.5 w-2.5 sm:h-3 sm:w-3" aria-hidden="true" />
                                 <span>
                                   {t.upsell.saveLabel} {formatDzd(book.savingsDzd, lang)}
                                 </span>
@@ -253,15 +253,15 @@ export function HalimUpsellModal({
                         </div>
 
                         {/* Book Cover + Title */}
-                        <div className="flex items-start gap-3">
+                        <div className="flex flex-col items-center gap-2 text-center sm:flex-row sm:items-start sm:gap-3 sm:text-start">
                           {hasPhotoCover ? (
-                            <picture className="aspect-[3/4] w-16 shrink-0 overflow-hidden rounded-lg border border-gold-400/25 bg-obsidian-900">
+                            <picture className="aspect-[7/10] w-24 shrink-0 overflow-hidden rounded-lg bg-transparent sm:w-16">
                               <source srcSet={book.coverWebp} type="image/webp" />
                               <img
                                 src={book.coverJpg}
                                 alt={book.title[lang]}
-                                width={480}
-                                height={640}
+                                width={420}
+                                height={600}
                                 loading="lazy"
                                 decoding="async"
                                 className="h-full w-full object-cover"
@@ -281,10 +281,10 @@ export function HalimUpsellModal({
                           )}
 
                           <div className="min-w-0 flex-1">
-                            <h4 className="font-display text-base font-bold leading-snug text-gold-200">
+                            <h4 className="font-display text-sm font-bold leading-snug text-gold-200 sm:text-base">
                               {book.title[lang]}
                             </h4>
-                            <p className="mt-0.5 text-xs text-parchment-300">
+                            <p className="mt-0.5 line-clamp-2 text-[11px] text-parchment-300 sm:text-xs">
                               {book.subtitle[lang]}
                             </p>
                           </div>

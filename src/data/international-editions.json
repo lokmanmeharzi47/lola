@@ -7,6 +7,9 @@
       "nativeLabel": "Français",
       "editionTitle": "La Mariée de la Casbah",
       "authorByline": "de Lola Abdellaoui",
+      "coverAvif": "/assets/books/arousset-el-kasba-kdp-fr.avif",
+      "coverWebp": "/assets/books/arousset-el-kasba-kdp-fr.webp",
+      "coverJpg": "/assets/books/arousset-el-kasba-kdp-fr.jpg",
       "synopsis": {
         "ar": "النسخة الفرنسية الرسمية لرواية «عروسة القصبة» متوفرة عالمياً عبر أمازون بنسخة كيندل الرقمية، الغلاف الورقي، والغلاف المقوّى الفاخر.",
         "fr": "L'édition française officielle d'Arousset El Kasba, disponible dans le monde entier sur Amazon en format Kindle, livre broché et livre relié collector.",
@@ -42,8 +45,9 @@
       "nativeLabel": "English",
       "editionTitle": "The Bride of the Casbah",
       "authorByline": "by Lola Dz Abdellaoui",
-      "coverWebp": "/assets/books/arousset-el-kasba-en.webp",
-      "coverJpg": "/assets/books/arousset-el-kasba-en.jpg",
+      "coverAvif": "/assets/books/arousset-el-kasba-kdp-en.avif",
+      "coverWebp": "/assets/books/arousset-el-kasba-kdp-en.webp",
+      "coverJpg": "/assets/books/arousset-el-kasba-kdp-en.jpg",
       "synopsis": {
         "ar": "النسخة الإنجليزية الرسمية لرواية «عروسة القصبة» متوفرة الآن عالمياً عبر أمازون بجميع الصيغ الثلاث: كتاب كيندل، غلاف ورقي، وغلاف مقوّى فاخر.",
         "fr": "L'édition anglaise officielle d'Arousset El Kasba est désormais disponible dans le monde entier sur Amazon en trois formats : eBook Kindle, livre broché et livre relié.",
@@ -81,16 +85,15 @@
       "nativeLabel": "العربية",
       "editionTitle": "عروسة القصبة",
       "authorByline": "بقلم لولا",
+      "coverAvif": "/assets/books/arousset-el-kasba-kdp-ar.avif",
+      "coverWebp": "/assets/books/arousset-el-kasba-kdp-ar.webp",
+      "coverJpg": "/assets/books/arousset-el-kasba-kdp-ar.jpg",
       "synopsis": {
         "ar": "النسخة العربية الأصلية للقراء خارج الجزائر عبر أمازون كيندل (القراءة الفورية على جهاز كيندل أو تطبيق Kindle المجاني للهاتف والتابلت).",
         "fr": "L'édition originale en arabe pour les lecteurs hors d'Algérie, exclusivement en eBook Kindle (lisible sur liseuse ou application Kindle gratuite).",
         "en": "The original Arabic edition for international readers, exclusively on Amazon Kindle (readable on Kindle devices or the free Kindle app on iOS & Android)."
       },
-      "kdpNote": {
-        "ar": "ملاحظة: منصة Amazon KDP تدعم اللغة العربية بنسخة eBook Kindle فقط حالياً (النسخة الورقية والمقوّاة غير مدعومتين للعربية على KDP).",
-        "fr": "Note : Amazon KDP prend uniquement en charge le format eBook Kindle pour la langue arabe (les formats broché et relié ne sont pas supportés en arabe sur KDP).",
-        "en": "Note: Amazon KDP currently supports Arabic titles as Kindle eBooks only (Paperback & Hardcover print editions are not supported for Arabic on KDP)."
-      },
+      
       "formats": {
         "kindle": {
           "id": "kindle",

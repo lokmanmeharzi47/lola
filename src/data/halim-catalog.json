@@ -30,8 +30,8 @@
     "priceDzd": 1200,
     "available": true,
     "bestSeller": true,
-    "coverWebp": "/assets/books/el-mutamarid-x.webp",
-    "coverJpg": "/assets/books/el-mutamarid-x.jpg"
+    "coverWebp": "/assets/books/el-mutamarid-x.webp?v=2",
+    "coverJpg": "/assets/books/el-mutamarid-x.jpg?v=2"
   },
   {
     "id": "el-mutamarid-trilogy-pack",
@@ -65,8 +65,8 @@
     "savingsDzd": 500,
     "available": true,
     "bestSeller": true,
-    "coverWebp": "/assets/books/el-mutamarid-trilogy-pack.webp",
-    "coverJpg": "/assets/books/el-mutamarid-trilogy-pack.jpg"
+    "coverWebp": "/assets/books/el-mutamarid-trilogy-pack.webp?v=2",
+    "coverJpg": "/assets/books/el-mutamarid-trilogy-pack.jpg?v=2"
   },
   {
     "id": "el-mutamarid-1",
@@ -99,8 +99,8 @@
     "priceDzd": 1000,
     "available": true,
     "bestSeller": false,
-    "coverWebp": "/assets/books/el-mutamarid-1.webp",
-    "coverJpg": "/assets/books/el-mutamarid-1.jpg"
+    "coverWebp": "/assets/books/el-mutamarid-1.webp?v=2",
+    "coverJpg": "/assets/books/el-mutamarid-1.jpg?v=2"
   },
   {
     "id": "el-mutamarid-2",
@@ -133,8 +133,8 @@
     "priceDzd": 1000,
     "available": true,
     "bestSeller": false,
-    "coverWebp": "/assets/books/el-mutamarid-2.webp",
-    "coverJpg": "/assets/books/el-mutamarid-2.jpg"
+    "coverWebp": "/assets/books/el-mutamarid-2.webp?v=2",
+    "coverJpg": "/assets/books/el-mutamarid-2.jpg?v=2"
   },
   {
     "id": "el-mutamarid-3",
@@ -167,8 +167,8 @@
     "priceDzd": 1000,
     "available": true,
     "bestSeller": false,
-    "coverWebp": "/assets/books/el-mutamarid-3.webp",
-    "coverJpg": "/assets/books/el-mutamarid-3.jpg"
+    "coverWebp": "/assets/books/el-mutamarid-3.webp?v=2",
+    "coverJpg": "/assets/books/el-mutamarid-3.jpg?v=2"
   },
   {
     "id": "al-mushannaq",
@@ -201,8 +201,8 @@
     "priceDzd": 1000,
     "available": true,
     "bestSeller": false,
-    "coverWebp": "/assets/books/al-mushannaq.webp",
-    "coverJpg": "/assets/books/al-mushannaq.jpg"
+    "coverWebp": "/assets/books/al-mushannaq.webp?v=2",
+    "coverJpg": "/assets/books/al-mushannaq.jpg?v=2"
   },
   {
     "id": "sigara-afdal-min-wajhik",
@@ -235,7 +235,7 @@
     "priceDzd": 1000,
     "available": true,
     "bestSeller": false,
-    "coverWebp": "/assets/books/sigara-afdal-min-wajhik.webp",
-    "coverJpg": "/assets/books/sigara-afdal-min-wajhik.jpg"
+    "coverWebp": "/assets/books/sigara-afdal-min-wajhik.webp?v=2",
+    "coverJpg": "/assets/books/sigara-afdal-min-wajhik.jpg?v=2"
   }
 ]
