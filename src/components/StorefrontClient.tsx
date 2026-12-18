@@ -41,6 +41,7 @@ import { HeroSection } from "./HeroSection";
 import { InternationalShowcase } from "./InternationalShowcase";
 import { BrandSplashLoader } from "./LogoLoader";
 import { RegionSwitcher } from "./RegionSwitcher";
+import { WhatsAppFloatingButton } from "./WhatsAppButton";
 
 const EMPTY_BOOKS: Book[] = [];
 
@@ -214,6 +215,7 @@ export function StorefrontClient({
       </main>
 
       <Footer lang={lang} />
+      <WhatsAppFloatingButton lang={lang} />
     </div>
   );
 }

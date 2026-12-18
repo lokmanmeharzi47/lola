@@ -5,6 +5,7 @@ import { ExternalLink, Globe2, X } from "lucide-react";
 import {
   isFormatPurchasable,
   resolveFormatMarketplaceUrl,
+  resolveMarketplaceDomain,
 } from "@/lib/amazon";
 import { formatUsd, getDictionary } from "@/lib/i18n";
 import type {
@@ -122,7 +123,9 @@ export function AmazonCountryModal({
 
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             {marketplaces.map((marketplace) => {
-              const href = resolveFormatMarketplaceUrl(format, marketplace.domain);
+              const resolvedDomain = resolveMarketplaceDomain(marketplace, format.id);
+              const isRegionalFallback = resolvedDomain !== marketplace.domain;
+              const href = resolveFormatMarketplaceUrl(format, resolvedDomain);
               if (!href) return null;
               return (
                 <a
@@ -147,7 +150,7 @@ export function AmazonCountryModal({
                         </span>
                       </span>
                       <span className="block text-xs text-parchment-400" dir="ltr">
-                        {marketplace.domain}
+                        {isRegionalFallback ? `via ${resolvedDomain}` : resolvedDomain}
                       </span>
                     </span>
                   </span>

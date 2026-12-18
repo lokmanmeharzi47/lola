@@ -145,6 +145,12 @@ describe("StorefrontClient end-to-end interactive UI flow", () => {
     expect(document.documentElement.lang).toBe("en");
     expect(document.documentElement.dir).toBe("ltr");
     expect(screen.getByRole("tab", { name: /Algeria Delivery/i })).toBeInTheDocument();
+
+    // Floating WhatsApp button links directly to 0561167142 (213561167142)
+    const waFloating = screen.getByTestId("whatsapp-floating-button");
+    expect(waFloating).toHaveAttribute("href", "https://wa.me/213561167142");
+    expect(waFloating).toHaveAttribute("target", "_blank");
+    expect(waFloating).toHaveAttribute("rel", "noopener noreferrer");
   });
 
   it("manages multi-book cart, disables Stop Desk on wilayas without pickup offices, and submits COD order to /merci", async () => {

@@ -3,6 +3,12 @@
 import { getDictionary } from "@/lib/i18n";
 import type { Language } from "@/lib/types";
 import { BrandMark } from "./BrandMark";
+import {
+  WHATSAPP_DISPLAY_PHONE,
+  WHATSAPP_HREF,
+  WHATSAPP_RAW_PHONE,
+  WhatsAppIcon,
+} from "./WhatsAppButton";
 
 interface FooterProps {
   lang: Language;
@@ -30,6 +36,19 @@ export function Footer({ lang }: FooterProps) {
             </p>
             <p>{t.footer.algeriaCoverage}</p>
             <p className="text-xs text-parchment-400">{t.checkout.codNotice}</p>
+            <a
+              href={WHATSAPP_HREF}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${t.whatsapp.label} (${WHATSAPP_RAW_PHONE})`}
+              className="mt-1 inline-flex items-center gap-2 rounded-full border border-[#25D366]/40 bg-[#25D366]/10 px-3.5 py-1.5 text-xs font-semibold text-parchment-100 transition hover:border-[#25D366] hover:bg-[#25D366]/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
+            >
+              <WhatsAppIcon className="h-4 w-4 shrink-0 text-[#25D366]" />
+              <span>{t.whatsapp.shortLabel}</span>
+              <span className="text-gold-300" dir="ltr">
+                {WHATSAPP_DISPLAY_PHONE}
+              </span>
+            </a>
           </div>
 
           <div className="space-y-2.5 text-sm text-parchment-300">

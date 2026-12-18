@@ -65,6 +65,7 @@ export interface InternationalEdition {
 export interface AmazonMarketplace {
   code: string;
   domain: string;
+  formatDomains?: Partial<Record<BookFormatId, string>>;
   flag: string;
   name: LocalizedText;
 }

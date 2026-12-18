@@ -11,6 +11,7 @@ import {
   getFormatAmazonUrl,
   getInternationalData,
   getInternationalEdition,
+  resolveMarketplaceDomain,
 } from "@/lib/amazon";
 import type { BookFormatId, EditionLanguage } from "@/lib/types";
 
@@ -38,14 +39,28 @@ const EXPECTED_ASINS: Record<EditionLanguage, Record<BookFormatId, string | null
     hardcover: "B0HV2W2TYK",
   },
   en: {
-    kindle: null,
+    kindle: "B0HV121R89",
     paperback: "B0HWHH7SXF",
-    hardcover: null,
+    hardcover: "B0HWGMHRG3",
   },
   ar: {
     kindle: "B0HTK7P4YL",
     paperback: null,
     hardcover: null,
+  },
+};
+
+const EXPECTED_FORMAT_DOMAIN_OVERRIDES: Partial<
+  Record<BookFormatId, Record<string, string>>
+> = {
+  kindle: {
+    BE: "amazon.fr",
+    PL: "amazon.com",
+    SE: "amazon.com",
+    IE: "amazon.co.uk",
+  },
+  hardcover: {
+    JP: "amazon.com",
   },
 };
 
@@ -103,19 +118,34 @@ describe("Amazon KDP URL generation across 3 languages × 3 formats × 14 countr
         for (const [countryCode, domain] of EXPECTED_MARKETPLACES) {
           checkedCombinations += 1;
           const url = getFormatAmazonUrl(lang, formatId, countryCode);
+          const expectedDomain =
+            EXPECTED_FORMAT_DOMAIN_OVERRIDES[formatId]?.[countryCode] ?? domain;
 
           if (!format.supported || !format.available) {
             expect(url).toBeNull();
-          } else if (expectedAsin) {
-            expect(url).toBe(`https://www.${domain}/dp/${expectedAsin}`);
           } else {
-            expect(url).toBe(buildAmazonSearchUrl(domain, format.searchQuery!));
+            expect(expectedAsin).not.toBeNull();
+            expect(url).toBe(`https://www.${expectedDomain}/dp/${expectedAsin}`);
           }
         }
       }
     }
 
     expect(checkedCombinations).toBe(3 * 3 * 14);
+  });
+
+  it("routes non-Kindle and non-Hardcover countries to official regional Amazon storefronts (Option A)", () => {
+    const marketplaces = getAmazonMarketplaces();
+    const byCode = Object.fromEntries(marketplaces.map((m) => [m.code, m]));
+
+    expect(resolveMarketplaceDomain(byCode.BE, "kindle")).toBe("amazon.fr");
+    expect(resolveMarketplaceDomain(byCode.IE, "kindle")).toBe("amazon.co.uk");
+    expect(resolveMarketplaceDomain(byCode.PL, "kindle")).toBe("amazon.com");
+    expect(resolveMarketplaceDomain(byCode.SE, "kindle")).toBe("amazon.com");
+    expect(resolveMarketplaceDomain(byCode.BE, "paperback")).toBe("amazon.com.be");
+    expect(resolveMarketplaceDomain(byCode.IE, "paperback")).toBe("amazon.ie");
+    expect(resolveMarketplaceDomain(byCode.JP, "hardcover")).toBe("amazon.com");
+    expect(resolveMarketplaceDomain(byCode.JP, "paperback")).toBe("amazon.co.jp");
   });
 
   it("rejects unauthorized domains or malformed ASINs", () => {
@@ -159,11 +189,30 @@ describe("Amazon KDP URL generation across 3 languages × 3 formats × 14 countr
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("tab", { name: "English" }));
-    expect(screen.getAllByRole("button", { name: /Buy on Amazon/i })).toHaveLength(3);
+    const enBuyButtons = screen.getAllByRole("button", { name: /Buy on Amazon/i });
+    expect(enBuyButtons).toHaveLength(3);
     expect(screen.getByAltText("The Bride of the Casbah")).toHaveAttribute(
       "src",
       "/assets/books/arousset-el-kasba-kdp-en.jpg"
     );
+
+    // Open English Hardcover -> direct ASIN B0HWGMHRG3 & Japan routed via amazon.com
+    fireEvent.click(enBuyButtons[2]);
+    const enHardcoverLinks = screen.getAllByRole("link");
+    expect(enHardcoverLinks).toHaveLength(14);
+    for (const link of enHardcoverLinks) {
+      expect(link.getAttribute("href")).toMatch(
+        /^https:\/\/www\.amazon\.[a-z.]+\/dp\/B0HWGMHRG3$/
+      );
+    }
+    expect(
+      enHardcoverLinks.some(
+        (link) =>
+          link.textContent?.includes("Japan") &&
+          link.getAttribute("href") === "https://www.amazon.com/dp/B0HWGMHRG3"
+      )
+    ).toBe(true);
+    fireEvent.keyDown(window, { key: "Escape" });
 
     // Switch to Arabic edition -> Kindle only + Arabic KDP cover shown
     fireEvent.click(screen.getByRole("tab", { name: "العربية" }));

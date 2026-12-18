@@ -77,6 +77,14 @@ export function isFormatPurchasable(format: InternationalFormat): boolean {
   );
 }
 
+export function resolveMarketplaceDomain(
+  marketplace: AmazonMarketplace,
+  formatId: BookFormatId
+): string {
+  const override = marketplace.formatDomains?.[formatId];
+  return override ? override.trim().toLowerCase() : marketplace.domain;
+}
+
 export function resolveFormatMarketplaceUrl(
   format: InternationalFormat,
   domain: string
@@ -110,20 +118,25 @@ export function getFormatAmazonUrl(
     return null;
   }
 
-  return resolveFormatMarketplaceUrl(format, marketplace.domain);
+  const domain = resolveMarketplaceDomain(marketplace, formatId);
+  return resolveFormatMarketplaceUrl(format, domain);
 }
 
 export function getAllAmazonUrlsForFormat(
   lang: EditionLanguage,
   formatId: BookFormatId
-): Array<{ marketplace: AmazonMarketplace; url: string }> {
+): Array<{ marketplace: AmazonMarketplace; resolvedDomain: string; url: string }> {
   const format = getInternationalFormat(lang, formatId);
   if (!isFormatPurchasable(format)) {
     return [];
   }
 
-  return internationalData.marketplaces.map((marketplace) => ({
-    marketplace,
-    url: resolveFormatMarketplaceUrl(format, marketplace.domain)!,
-  }));
+  return internationalData.marketplaces.map((marketplace) => {
+    const resolvedDomain = resolveMarketplaceDomain(marketplace, formatId);
+    return {
+      marketplace,
+      resolvedDomain,
+      url: resolveFormatMarketplaceUrl(format, resolvedDomain)!,
+    };
+  });
 }

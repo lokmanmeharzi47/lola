@@ -42,6 +42,7 @@ import type {
 } from "@/lib/types";
 import { BrandMark } from "./BrandMark";
 import { ThemeToggle } from "./ThemeToggle";
+import { WhatsAppFloatingButton } from "./WhatsAppButton";
 
 export function MerciReceiptClient() {
   const [lang, setLang] = useState<Language>(DEFAULT_LANGUAGE);
@@ -365,6 +366,7 @@ export function MerciReceiptClient() {
           </article>
         )}
       </main>
+      <WhatsAppFloatingButton lang={lang} />
     </div>
   );
 }

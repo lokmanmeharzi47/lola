@@ -57,8 +57,7 @@
         "kindle": {
           "id": "kindle",
           "priceUsd": 11.99,
-          "asin": null,
-          "searchQuery": "The Bride of the Casbah Dz Abdellaoui Kindle",
+          "asin": "B0HV121R89",
           "available": true,
           "supported": true
         },
@@ -72,8 +71,7 @@
         "hardcover": {
           "id": "hardcover",
           "priceUsd": 24.99,
-          "asin": null,
-          "searchQuery": "The Bride of the Casbah Dz Abdellaoui Hardcover",
+          "asin": "B0HWGMHRG3",
           "available": true,
           "supported": true
         }
@@ -127,12 +125,12 @@
     { "code": "ES", "domain": "amazon.es", "flag": "🇪🇸", "name": { "ar": "إسبانيا", "fr": "Espagne", "en": "Spain" } },
     { "code": "IT", "domain": "amazon.it", "flag": "🇮🇹", "name": { "ar": "إيطاليا", "fr": "Italie", "en": "Italy" } },
     { "code": "CA", "domain": "amazon.ca", "flag": "🇨🇦", "name": { "ar": "كندا", "fr": "Canada", "en": "Canada" } },
-    { "code": "BE", "domain": "amazon.com.be", "flag": "🇧🇪", "name": { "ar": "بلجيكا", "fr": "Belgique", "en": "Belgium" } },
+    { "code": "BE", "domain": "amazon.com.be", "formatDomains": { "kindle": "amazon.fr" }, "flag": "🇧🇪", "name": { "ar": "بلجيكا", "fr": "Belgique", "en": "Belgium" } },
     { "code": "NL", "domain": "amazon.nl", "flag": "🇳🇱", "name": { "ar": "هولندا", "fr": "Pays-Bas", "en": "Netherlands" } },
-    { "code": "PL", "domain": "amazon.pl", "flag": "🇵🇱", "name": { "ar": "بولندا", "fr": "Pologne", "en": "Poland" } },
-    { "code": "SE", "domain": "amazon.se", "flag": "🇸🇪", "name": { "ar": "السويد", "fr": "Suède", "en": "Sweden" } },
-    { "code": "IE", "domain": "amazon.ie", "flag": "🇮🇪", "name": { "ar": "أيرلندا", "fr": "Irlande", "en": "Ireland" } },
-    { "code": "JP", "domain": "amazon.co.jp", "flag": "🇯🇵", "name": { "ar": "اليابان", "fr": "Japon", "en": "Japan" } },
+    { "code": "PL", "domain": "amazon.pl", "formatDomains": { "kindle": "amazon.com" }, "flag": "🇵🇱", "name": { "ar": "بولندا", "fr": "Pologne", "en": "Poland" } },
+    { "code": "SE", "domain": "amazon.se", "formatDomains": { "kindle": "amazon.com" }, "flag": "🇸🇪", "name": { "ar": "السويد", "fr": "Suède", "en": "Sweden" } },
+    { "code": "IE", "domain": "amazon.ie", "formatDomains": { "kindle": "amazon.co.uk" }, "flag": "🇮🇪", "name": { "ar": "أيرلندا", "fr": "Irlande", "en": "Ireland" } },
+    { "code": "JP", "domain": "amazon.co.jp", "formatDomains": { "hardcover": "amazon.com" }, "flag": "🇯🇵", "name": { "ar": "اليابان", "fr": "Japon", "en": "Japan" } },
     { "code": "AU", "domain": "amazon.com.au", "flag": "🇦🇺", "name": { "ar": "أستراليا", "fr": "Australie", "en": "Australia" } }
   ]
 }

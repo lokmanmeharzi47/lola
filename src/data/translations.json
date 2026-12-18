@@ -167,6 +167,10 @@
       "algeriaCoverage": "توصيل موثوق إلى جميع الولايات الجزائرية الـ 58",
       "internationalCoverage": "طبعات دولية معتمدة عبر 14 متجر أمازون حول العالم",
       "rights": "جميع الحقوق محفوظة"
+    },
+    "whatsapp": {
+      "label": "تواصل معنا عبر واتساب",
+      "shortLabel": "واتساب"
     }
   },
   "fr": {
@@ -337,6 +341,10 @@
       "algeriaCoverage": "Livraison fiable dans les 58 wilayas d'Algérie",
       "internationalCoverage": "Éditions internationales sur 14 boutiques Amazon",
       "rights": "Tous droits réservés"
+    },
+    "whatsapp": {
+      "label": "Nous contacter sur WhatsApp",
+      "shortLabel": "WhatsApp"
     }
   },
   "en": {
@@ -507,6 +515,10 @@
       "algeriaCoverage": "Reliable Cash on Delivery across all 58 Algerian wilayas",
       "internationalCoverage": "Official international editions across 14 Amazon marketplaces",
       "rights": "All rights reserved"
+    },
+    "whatsapp": {
+      "label": "Contact us on WhatsApp",
+      "shortLabel": "WhatsApp"
     }
   }
 }

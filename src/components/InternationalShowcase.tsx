@@ -123,7 +123,10 @@ export function InternationalShowcase({
                       role="tab"
                       type="button"
                       aria-selected={isActive}
-                      onClick={() => setSelectedEditionLang(code)}
+                      onClick={() => {
+                        setSelectedEditionLang(code);
+                        setActiveModalFormat(null);
+                      }}
                       className={`rounded-lg px-4 py-2 text-sm font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 ${
                         isActive
                           ? "bg-gold-400 text-obsidian-950"
@@ -164,6 +167,7 @@ export function InternationalShowcase({
                   className="mt-0.5 h-4 w-4 shrink-0 text-gold-400"
                   aria-hidden="true"
                 />
+                <span>{edition.kdpNote[lang]}</span>
               </div>
             )}
           </div>
