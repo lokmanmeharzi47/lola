@@ -1,0 +1,135 @@
+{
+  "bookId": "arousset-el-kasba",
+  "editions": {
+    "fr": {
+      "lang": "fr",
+      "label": "Français",
+      "nativeLabel": "Français",
+      "editionTitle": "La Mariée de la Casbah",
+      "authorByline": "de Lola Abdellaoui",
+      "synopsis": {
+        "ar": "النسخة الفرنسية الرسمية لرواية «عروسة القصبة» متوفرة عالمياً عبر أمازون بنسخة كيندل الرقمية، الغلاف الورقي، والغلاف المقوّى الفاخر.",
+        "fr": "L'édition française officielle d'Arousset El Kasba, disponible dans le monde entier sur Amazon en format Kindle, livre broché et livre relié collector.",
+        "en": "The official French edition of Arousset El Kasba, available worldwide on Amazon in Kindle eBook, Paperback, and Collector Hardcover editions."
+      },
+      "formats": {
+        "kindle": {
+          "id": "kindle",
+          "priceUsd": 11.99,
+          "asin": "B0HWJVXRXN",
+          "available": true,
+          "supported": true
+        },
+        "paperback": {
+          "id": "paperback",
+          "priceUsd": 16.9,
+          "asin": "B0HW957WJ7",
+          "available": true,
+          "supported": true
+        },
+        "hardcover": {
+          "id": "hardcover",
+          "priceUsd": 24.99,
+          "asin": "B0HV2W2TYK",
+          "available": true,
+          "supported": true
+        }
+      }
+    },
+    "en": {
+      "lang": "en",
+      "label": "English",
+      "nativeLabel": "English",
+      "editionTitle": "The Bride of the Casbah",
+      "authorByline": "by Lola Dz Abdellaoui",
+      "coverWebp": "/assets/books/arousset-el-kasba-en.webp",
+      "coverJpg": "/assets/books/arousset-el-kasba-en.jpg",
+      "synopsis": {
+        "ar": "النسخة الإنجليزية الرسمية لرواية «عروسة القصبة» متوفرة الآن عالمياً عبر أمازون بجميع الصيغ الثلاث: كتاب كيندل، غلاف ورقي، وغلاف مقوّى فاخر.",
+        "fr": "L'édition anglaise officielle d'Arousset El Kasba est désormais disponible dans le monde entier sur Amazon en trois formats : eBook Kindle, livre broché et livre relié.",
+        "en": "The official English edition of Arousset El Kasba — now available worldwide on Amazon in all 3 formats: Kindle eBook, Paperback, and Hardcover."
+      },
+      "formats": {
+        "kindle": {
+          "id": "kindle",
+          "priceUsd": 11.99,
+          "asin": null,
+          "searchQuery": "The Bride of the Casbah Dz Abdellaoui Kindle",
+          "available": true,
+          "supported": true
+        },
+        "paperback": {
+          "id": "paperback",
+          "priceUsd": 15.99,
+          "asin": "B0HWHH7SXF",
+          "available": true,
+          "supported": true
+        },
+        "hardcover": {
+          "id": "hardcover",
+          "priceUsd": 24.99,
+          "asin": null,
+          "searchQuery": "The Bride of the Casbah Dz Abdellaoui Hardcover",
+          "available": true,
+          "supported": true
+        }
+      }
+    },
+    "ar": {
+      "lang": "ar",
+      "label": "العربية",
+      "nativeLabel": "العربية",
+      "editionTitle": "عروسة القصبة",
+      "authorByline": "بقلم لولا",
+      "synopsis": {
+        "ar": "النسخة العربية الأصلية للقراء خارج الجزائر عبر أمازون كيندل (القراءة الفورية على جهاز كيندل أو تطبيق Kindle المجاني للهاتف والتابلت).",
+        "fr": "L'édition originale en arabe pour les lecteurs hors d'Algérie, exclusivement en eBook Kindle (lisible sur liseuse ou application Kindle gratuite).",
+        "en": "The original Arabic edition for international readers, exclusively on Amazon Kindle (readable on Kindle devices or the free Kindle app on iOS & Android)."
+      },
+      "kdpNote": {
+        "ar": "ملاحظة: منصة Amazon KDP تدعم اللغة العربية بنسخة eBook Kindle فقط حالياً (النسخة الورقية والمقوّاة غير مدعومتين للعربية على KDP).",
+        "fr": "Note : Amazon KDP prend uniquement en charge le format eBook Kindle pour la langue arabe (les formats broché et relié ne sont pas supportés en arabe sur KDP).",
+        "en": "Note: Amazon KDP currently supports Arabic titles as Kindle eBooks only (Paperback & Hardcover print editions are not supported for Arabic on KDP)."
+      },
+      "formats": {
+        "kindle": {
+          "id": "kindle",
+          "priceUsd": 11.99,
+          "asin": "B0HTK7P4YL",
+          "available": true,
+          "supported": true
+        },
+        "paperback": {
+          "id": "paperback",
+          "priceUsd": null,
+          "asin": null,
+          "available": false,
+          "supported": false
+        },
+        "hardcover": {
+          "id": "hardcover",
+          "priceUsd": null,
+          "asin": null,
+          "available": false,
+          "supported": false
+        }
+      }
+    }
+  },
+  "marketplaces": [
+    { "code": "US", "domain": "amazon.com", "flag": "🇺🇸", "name": { "ar": "الولايات المتحدة", "fr": "États-Unis", "en": "United States" } },
+    { "code": "UK", "domain": "amazon.co.uk", "flag": "🇬🇧", "name": { "ar": "المملكة المتحدة", "fr": "Royaume-Uni", "en": "United Kingdom" } },
+    { "code": "FR", "domain": "amazon.fr", "flag": "🇫🇷", "name": { "ar": "فرنسا", "fr": "France", "en": "France" } },
+    { "code": "DE", "domain": "amazon.de", "flag": "🇩🇪", "name": { "ar": "ألمانيا", "fr": "Allemagne", "en": "Germany" } },
+    { "code": "ES", "domain": "amazon.es", "flag": "🇪🇸", "name": { "ar": "إسبانيا", "fr": "Espagne", "en": "Spain" } },
+    { "code": "IT", "domain": "amazon.it", "flag": "🇮🇹", "name": { "ar": "إيطاليا", "fr": "Italie", "en": "Italy" } },
+    { "code": "CA", "domain": "amazon.ca", "flag": "🇨🇦", "name": { "ar": "كندا", "fr": "Canada", "en": "Canada" } },
+    { "code": "BE", "domain": "amazon.com.be", "flag": "🇧🇪", "name": { "ar": "بلجيكا", "fr": "Belgique", "en": "Belgium" } },
+    { "code": "NL", "domain": "amazon.nl", "flag": "🇳🇱", "name": { "ar": "هولندا", "fr": "Pays-Bas", "en": "Netherlands" } },
+    { "code": "PL", "domain": "amazon.pl", "flag": "🇵🇱", "name": { "ar": "بولندا", "fr": "Pologne", "en": "Poland" } },
+    { "code": "SE", "domain": "amazon.se", "flag": "🇸🇪", "name": { "ar": "السويد", "fr": "Suède", "en": "Sweden" } },
+    { "code": "IE", "domain": "amazon.ie", "flag": "🇮🇪", "name": { "ar": "أيرلندا", "fr": "Irlande", "en": "Ireland" } },
+    { "code": "JP", "domain": "amazon.co.jp", "flag": "🇯🇵", "name": { "ar": "اليابان", "fr": "Japon", "en": "Japan" } },
+    { "code": "AU", "domain": "amazon.com.au", "flag": "🇦🇺", "name": { "ar": "أستراليا", "fr": "Australie", "en": "Australia" } }
+  ]
+}

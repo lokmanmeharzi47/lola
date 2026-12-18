@@ -1,0 +1,512 @@
+{
+  "ar": {
+    "brand": {
+      "name": "مكتبة لولا",
+      "latinName": "Loladz Library",
+      "tagline": "المتجر الرسمي لكتب الكاتبة الجزائرية لولا",
+      "author": "لولا — Lola DZ",
+      "loading": "جاري تحميل مكتبة لولا…"
+    },
+    "nav": {
+      "insideAlgeria": "داخل الجزائر",
+      "outsideAlgeria": "خارج الجزائر",
+      "cart": "السلة",
+      "skipToContent": "انتقل إلى المحتوى الرئيسي",
+      "languageLabel": "تغيير اللغة",
+      "themeGroupLabel": "وضع المظهر",
+      "themeSystem": "تلقائي حسب النظام",
+      "themeLight": "الوضع الفاتح",
+      "themeDark": "الوضع الداكن"
+    },
+    "hero": {
+      "eyebrow": "المكتبة الرسمية للكاتبة الجزائرية لولا",
+      "headline": "مكتبة لولا — حيث تنبض حكايات الرعب والغموض",
+      "subheadline": "اكتشف مؤلفات لولا الأصلية مع التوصيل إلى 58 ولاية جزائرية والدفع عند الاستلام، أو اقتنِ «عروسة القصبة» عالمياً عبر أمازون.",
+      "ctaAlgeria": "تصفّح الكتب في الجزائر",
+      "ctaInternational": "عروسة القصبة على أمازون",
+      "imageAlt": "مكتبة لولا — لولا جالسة إلى مكتبها المضاء بالشموع محاطة بكتبها الخمسة: الجن، رعشة، عروسة القصبة، ديناتور ومليكانا",
+      "dataSaverBadge": "وضع التوفير مفعّل — صورة ثابتة خفيفة",
+      "animatedBadge": "عرض متحرك عالي الجودة"
+    },
+    "regionSwitcher": {
+      "label": "اختر منطقة التوصيل",
+      "algeriaTitle": "داخل الجزائر",
+      "algeriaSubtitle": "توصيل إلى 58 ولاية · الدفع عند الاستلام (COD)",
+      "internationalTitle": "خارج الجزائر",
+      "internationalSubtitle": "طبعات أمازون الدولية لرواية «عروسة القصبة»"
+    },
+    "catalog": {
+      "sectionEyebrow": "إصدارات لولا الأصلية",
+      "sectionTitle": "المكتبة الجزائرية",
+      "sectionSubtitle": "اختر كتبك المفضلة وأضفها إلى سلتك مع التوصيل إلى 58 ولاية والدفع عند الاستلام.",
+      "bestSeller": "الأكثر مبيعاً",
+      "available": "متوفر الآن",
+      "comingSoon": "قريباً",
+      "currency": "دج",
+      "addToCart": "أضف إلى السلة",
+      "inCart": "في السلة",
+      "remove": "إزالة",
+      "increaseQty": "زيادة الكمية",
+      "decreaseQty": "إنقاص الكمية",
+      "pages": "صفحة",
+      "notifyUnavailable": "غير متوفر للطلب حالياً"
+    },
+    "checkout": {
+      "title": "سلة المشتريات والطلب",
+      "emptyTitle": "سلتك فارغة حالياً",
+      "emptySubtitle": "أضف كتاباً أو أكثر من القائمة أعلاه لإتمام طلبك بكل سهولة.",
+      "itemsCount": "عدد الكتب",
+      "signatureTitle": "توقيع وإهداء مجاني من الكاتبة لولا",
+      "signatureBadge": "مجاني",
+      "signatureHint": "اطلب توقيعاً شخصياً على كتابك دون أي تكلفة إضافية.",
+      "dedicationLabel": "اسم الشخص المُهدى إليه (اختياري)",
+      "dedicationPlaceholder": "مثال: إلى أمينة، إلى يوسف…",
+      "customerSectionTitle": "معلومات التوصيل",
+      "fullNameLabel": "الاسم الكامل",
+      "fullNamePlaceholder": "الاسم واللقب",
+      "phoneLabel": "رقم الهاتف الجزائري",
+      "phonePlaceholder": "05XX XX XX XX أو +213...",
+      "phoneHint": "يبدأ بـ 05 أو 06 أو 07 أو 213+",
+      "wilayaLabel": "الولاية (58 ولاية)",
+      "wilayaPlaceholder": "اختر ولايتك",
+      "deliveryMethodLabel": "طريقة التوصيل",
+      "homeDelivery": "توصيل إلى المنزل",
+      "stopDeskDelivery": "استلام من المكتب (Stop Desk)",
+      "stopDeskUnavailable": "خدمة المكتب غير متوفرة حالياً في هذه الولاية — التوصيل للمنزل متاح.",
+      "communeLabel": "البلدية",
+      "communePlaceholder": "اسم البلدية",
+      "addressLabel": "العنوان الكامل",
+      "addressPlaceholder": "الحي، الشارع، رقم العمارة…",
+      "addressOptionalStopDesk": "ملاحظات إضافية (اختياري للاستلام من المكتب)",
+      "booksSubtotal": "مجموع الكتب",
+      "deliveryFee": "سعر التوصيل",
+      "signatureFee": "توقيع الكاتبة",
+      "free": "مجاني",
+      "total": "المجموع الكلي",
+      "codNotice": "الدفع نقداً عند الاستلام — لا حاجة لبطاقة بنكية",
+      "submitOrder": "تأكيد الطلب الآن",
+      "submitting": "جاري تسجيل طلبك…",
+      "clearCart": "تفريغ السلة"
+    },
+    "upsell": {
+      "eyebrow": "عرض خاص بنفس سعر التوصيل",
+      "question": "هل ترغب أيضاً في إضافة كتب المتمرد (حليم) إلى طلبك؟ (نفس سعر التوصيل!)",
+      "authorLabel": "عبد الحليم بدران — المتمرد",
+      "sameDeliveryBadge": "نفس سعر التوصيل — بدون أي رسوم شحن إضافية",
+      "exploreButton": "نعم، عرض كتب حليم",
+      "skipButton": "لا شكراً، تأكيد طلبي الآن",
+      "confirmButton": "متابعة وتأكيد الطلب",
+      "addedBadge": "تمت الإضافة ✓",
+      "saveLabel": "وفّر",
+      "halimBooksAdded": "كتب حليم المضافة",
+      "close": "إغلاق"
+    },
+    "errors": {
+      "emptyCart": "يرجى إضافة كتاب واحد على الأقل إلى السلة.",
+      "invalidName": "يرجى إدخال الاسم الكامل (حرفان على الأقل).",
+      "invalidPhone": "رقم الهاتف غير صحيح. يرجى إدخال رقم جزائري صالح (05/06/07 أو +213).",
+      "invalidWilaya": "يرجى اختيار الولاية.",
+      "invalidCommune": "يرجى إدخال اسم البلدية.",
+      "invalidAddress": "يرجى إدخال العنوان الكامل للتوصيل إلى المنزل.",
+      "stopDeskNotAvailable": "خدمة الاستلام من المكتب غير متوفرة لهذه الولاية.",
+      "networkError": "تعذّر الاتصال بالخادم. يرجى المحاولة مرة أخرى.",
+      "serverError": "حدث خطأ أثناء معالجة طلبك. يرجى التحقق من البيانات والمحاولة مجدداً.",
+      "unavailableBook": "أحد الكتب المختارة غير متوفر حالياً."
+    },
+    "international": {
+      "eyebrow": "التوزيع العالمي عبر Amazon KDP",
+      "title": "عروسة القصبة — الطبعات الدولية",
+      "subtitle": "للقراء المقيمين خارج الجزائر: اختر لغة القراءة والنسخة المفضلة لديك، ثم اختر متجر أمازون في بلدك.",
+      "selectLanguageLabel": "اختر لغة الكتاب",
+      "exclusiveBadge": "متوفرة دولياً فقط لرواية عروسة القصبة",
+      "kindleOnlyBadge": "نسخة Kindle فقط للعربية",
+      "available": "متوفر على أمازون",
+      "comingSoon": "قريباً",
+      "notSupported": "غير مدعوم للعربية على KDP",
+      "buyOnAmazon": "اشترِ من أمازون",
+      "asinLabel": "ASIN",
+      "formats": {
+        "kindle": {
+          "title": "كتاب إلكتروني Kindle",
+          "description": "قراءة فورية على جهاز Kindle أو التطبيق المجاني للهاتف والتابلت."
+        },
+        "paperback": {
+          "title": "غلاف ورقي (Paperback)",
+          "description": "طبعة ورقية أنيقة تُطبع وتُشحن مباشرة من مستودعات أمازون."
+        },
+        "hardcover": {
+          "title": "غلاف مقوّى فاخر (Hardcover)",
+          "description": "طبعة فاخرة للمقتنين بغلاف صلب متين وتجليد عالي الجودة."
+        }
+      },
+      "modal": {
+        "title": "اختر متجر أمازون في بلدك",
+        "subtitle": "سيتم فتح صفحة الكتاب الرسمية مباشرة في نافذة جديدة.",
+        "close": "إغلاق",
+        "openStore": "فتح المتجر"
+      }
+    },
+    "merci": {
+      "eyebrow": "تم تأكيد الطلب بنجاح",
+      "title": "شكراً لطلبك من مكتبة لولا!",
+      "subtitle": "تم تسجيل طلبك وسنتواصل معك هاتفياً لتأكيد الشحن في أقرب وقت.",
+      "orderRef": "رقم الطلب",
+      "orderDate": "تاريخ الطلب",
+      "customerInfo": "بيانات المستلم",
+      "itemsTitle": "الكتب المطلوبة",
+      "signatureIncluded": "يشمل توقيع الكاتبة لولا",
+      "dedicationTo": "الإهداء باسم",
+      "paymentMethod": "الدفع نقداً عند الاستلام (COD)",
+      "printReceipt": "طباعة الوصل",
+      "backToStore": "العودة إلى المكتبة",
+      "noOrderTitle": "لا يوجد وصل طلب محفوظ حالياً",
+      "noOrderSubtitle": "قد تكون الصفحة قد أُعيد تحميلها في جلسة جديدة. يمكنك العودة إلى المكتبة لتقديم طلب جديد."
+    },
+    "footer": {
+      "about": "مكتبة لولا هي المنصة الرسمية لاقتناء روايات ومجموعات الكاتبة الجزائرية لولا داخل الجزائر وخارجها.",
+      "algeriaCoverage": "توصيل موثوق إلى جميع الولايات الجزائرية الـ 58",
+      "internationalCoverage": "طبعات دولية معتمدة عبر 14 متجر أمازون حول العالم",
+      "rights": "جميع الحقوق محفوظة"
+    }
+  },
+  "fr": {
+    "brand": {
+      "name": "مكتبة لولا",
+      "latinName": "Loladz Library",
+      "tagline": "Boutique officielle des livres de l'auteure algérienne Lola DZ",
+      "author": "Lola DZ (لولا)",
+      "loading": "Chargement de Loladz Library…"
+    },
+    "nav": {
+      "insideAlgeria": "Livraison en Algérie",
+      "outsideAlgeria": "International / Amazon KDP",
+      "cart": "Panier",
+      "skipToContent": "Aller au contenu principal",
+      "languageLabel": "Changer de langue",
+      "themeGroupLabel": "Thème d'affichage",
+      "themeSystem": "Mode système (auto)",
+      "themeLight": "Mode clair",
+      "themeDark": "Mode sombre"
+    },
+    "hero": {
+      "eyebrow": "Librairie officielle de l'auteure algérienne Lola DZ",
+      "headline": "Loladz Library — Là où s'éveillent l'horreur et le mystère",
+      "subheadline": "Commandez les livres originaux de Lola DZ avec livraison dans les 58 wilayas et paiement à la livraison, ou procurez-vous « La Mariée de la Casbah » à l'international sur Amazon.",
+      "ctaAlgeria": "Commander en Algérie",
+      "ctaInternational": "Éditions Amazon KDP",
+      "imageAlt": "Loladz Library — Lola DZ à son bureau éclairé à la bougie, entourée de ses cinq livres : Al-Jinn, Rechaa, Arousset El Kasba, Dinator et Melikana",
+      "dataSaverBadge": "Mode économie de données — image légère",
+      "animatedBadge": "Aperçu animé haute fluidité"
+    },
+    "regionSwitcher": {
+      "label": "Choisissez votre zone de livraison",
+      "algeriaTitle": "Livraison en Algérie",
+      "algeriaSubtitle": "58 wilayas · Paiement à la livraison (COD)",
+      "internationalTitle": "International / Amazon KDP",
+      "internationalSubtitle": "Éditions internationales de « Arousset El Kasba »"
+    },
+    "catalog": {
+      "sectionEyebrow": "Catalogue officiel de Lola DZ",
+      "sectionTitle": "Librairie — Algérie",
+      "sectionSubtitle": "Composez votre panier multi-livres avec livraison dans les 58 wilayas et paiement à la livraison.",
+      "bestSeller": "Best-seller",
+      "available": "Disponible",
+      "comingSoon": "Bientôt disponible",
+      "currency": "DZD",
+      "addToCart": "Ajouter au panier",
+      "inCart": "Dans le panier",
+      "remove": "Retirer",
+      "increaseQty": "Augmenter la quantité",
+      "decreaseQty": "Diminuer la quantité",
+      "pages": "pages",
+      "notifyUnavailable": "Bientôt disponible"
+    },
+    "checkout": {
+      "title": "Votre panier & commande",
+      "emptyTitle": "Votre panier est vide",
+      "emptySubtitle": "Sélectionnez un ou plusieurs livres dans le catalogue pour passer commande.",
+      "itemsCount": "Articles",
+      "signatureTitle": "Signature & dédicace de l'auteure",
+      "signatureBadge": "Gratuit",
+      "signatureHint": "Recevez votre exemplaire dédicacé à la main par Lola DZ sans frais supplémentaires.",
+      "dedicationLabel": "Prénom pour la dédicace (optionnel)",
+      "dedicationPlaceholder": "Ex. : Pour Yasmine, Pour Karim…",
+      "customerSectionTitle": "Coordonnées de livraison",
+      "fullNameLabel": "Nom et prénom",
+      "fullNamePlaceholder": "Votre nom complet",
+      "phoneLabel": "Téléphone algérien",
+      "phonePlaceholder": "05XX XX XX XX ou +213...",
+      "phoneHint": "Commence par 05, 06, 07 ou +213",
+      "wilayaLabel": "Wilaya (58 wilayas)",
+      "wilayaPlaceholder": "Sélectionnez votre wilaya",
+      "deliveryMethodLabel": "Mode de livraison",
+      "homeDelivery": "Livraison à domicile",
+      "stopDeskDelivery": "Retrait au bureau (Stop Desk)",
+      "stopDeskUnavailable": "Le retrait Stop Desk n'est pas disponible dans cette wilaya — livraison à domicile activée.",
+      "communeLabel": "Commune",
+      "communePlaceholder": "Nom de votre commune",
+      "addressLabel": "Adresse complète",
+      "addressPlaceholder": "Quartier, rue, bâtiment…",
+      "addressOptionalStopDesk": "Précisions complémentaires (optionnel en Stop Desk)",
+      "booksSubtotal": "Sous-total livres",
+      "deliveryFee": "Frais de livraison",
+      "signatureFee": "Dédicace de l'auteure",
+      "free": "Gratuit",
+      "total": "Total à payer",
+      "codNotice": "Paiement en espèces à la livraison (COD) — aucune carte requise",
+      "submitOrder": "Confirmer la commande",
+      "submitting": "Validation en cours…",
+      "clearCart": "Vider le panier"
+    },
+    "upsell": {
+      "eyebrow": "Offre groupée · Même livraison",
+      "question": "Souhaitez-vous aussi ajouter des livres d'El Mutamarid (Halim) à votre commande ? (Même frais de livraison !)",
+      "authorLabel": "Abd El Halim Badrane — El Mutamarid",
+      "sameDeliveryBadge": "Même frais de livraison — aucun supplément",
+      "exploreButton": "Oui, voir les livres de Halim",
+      "skipButton": "Non merci, confirmer ma commande",
+      "confirmButton": "Continuer et confirmer",
+      "addedBadge": "Ajouté ✓",
+      "saveLabel": "Économisez",
+      "halimBooksAdded": "Livres de Halim ajoutés",
+      "close": "Fermer"
+    },
+    "errors": {
+      "emptyCart": "Veuillez ajouter au moins un livre à votre panier.",
+      "invalidName": "Veuillez saisir votre nom complet (au moins 2 caractères).",
+      "invalidPhone": "Numéro invalide. Utilisez un mobile algérien valide (05/06/07 ou +213).",
+      "invalidWilaya": "Veuillez sélectionner votre wilaya.",
+      "invalidCommune": "Veuillez indiquer votre commune.",
+      "invalidAddress": "Veuillez renseigner votre adresse pour la livraison à domicile.",
+      "stopDeskNotAvailable": "Le Stop Desk n'est pas disponible pour cette wilaya.",
+      "networkError": "Connexion impossible au serveur. Veuillez réessayer.",
+      "serverError": "Une erreur est survenue lors de l'enregistrement. Veuillez réessayer.",
+      "unavailableBook": "Un livre de votre panier n'est pas disponible."
+    },
+    "international": {
+      "eyebrow": "Distribution mondiale Amazon KDP",
+      "title": "Arousset El Kasba — Éditions internationales",
+      "subtitle": "Vous résidez hors d'Algérie ? Choisissez la langue et le format, puis sélectionnez la boutique Amazon de votre pays.",
+      "selectLanguageLabel": "Langue de l'édition",
+      "exclusiveBadge": "Exclusivement pour Arousset El Kasba à l'international",
+      "kindleOnlyBadge": "Kindle uniquement en arabe",
+      "available": "Disponible sur Amazon",
+      "comingSoon": "Bientôt disponible",
+      "notSupported": "Non pris en charge en arabe sur KDP",
+      "buyOnAmazon": "Voir sur Amazon",
+      "asinLabel": "ASIN",
+      "formats": {
+        "kindle": {
+          "title": "eBook Kindle",
+          "description": "Lecture instantanée sur liseuse Kindle ou l'application Kindle gratuite."
+        },
+        "paperback": {
+          "title": "Livre broché (Paperback)",
+          "description": "Édition brochée imprimée et expédiée directement par Amazon."
+        },
+        "hardcover": {
+          "title": "Livre relié (Hardcover)",
+          "description": "Édition collector à couverture rigide pour votre bibliothèque."
+        }
+      },
+      "modal": {
+        "title": "Choisissez votre boutique Amazon",
+        "subtitle": "La page officielle du livre s'ouvrira dans un nouvel onglet.",
+        "close": "Fermer",
+        "openStore": "Ouvrir"
+      }
+    },
+    "merci": {
+      "eyebrow": "Commande confirmée",
+      "title": "Merci pour votre commande chez Loladz Library !",
+      "subtitle": "Votre demande a bien été enregistrée. Nous vous appellerons prochainement pour confirmer l'expédition.",
+      "orderRef": "Référence",
+      "orderDate": "Date",
+      "customerInfo": "Coordonnées du destinataire",
+      "itemsTitle": "Livres commandés",
+      "signatureIncluded": "Dédicace de Lola DZ incluse",
+      "dedicationTo": "Dédicacé à",
+      "paymentMethod": "Paiement à la livraison (COD)",
+      "printReceipt": "Imprimer le reçu",
+      "backToStore": "Retour à la librairie",
+      "noOrderTitle": "Aucun reçu de commande en cours",
+      "noOrderSubtitle": "Cette session ne contient pas de commande récente. Retournez à la librairie pour explorer le catalogue."
+    },
+    "footer": {
+      "about": "Loladz Library est la librairie officielle dédiée aux romans et recueils de l'auteure algérienne Lola DZ.",
+      "algeriaCoverage": "Livraison fiable dans les 58 wilayas d'Algérie",
+      "internationalCoverage": "Éditions internationales sur 14 boutiques Amazon",
+      "rights": "Tous droits réservés"
+    }
+  },
+  "en": {
+    "brand": {
+      "name": "مكتبة لولا",
+      "latinName": "Loladz Library",
+      "tagline": "Official bookstore of Algerian author Lola DZ",
+      "author": "Lola DZ (لولا)",
+      "loading": "Loading Loladz Library…"
+    },
+    "nav": {
+      "insideAlgeria": "Algeria Delivery",
+      "outsideAlgeria": "International / Amazon KDP",
+      "cart": "Cart",
+      "skipToContent": "Skip to main content",
+      "languageLabel": "Change language",
+      "themeGroupLabel": "Color theme",
+      "themeSystem": "System theme (auto)",
+      "themeLight": "Light mode",
+      "themeDark": "Dark mode"
+    },
+    "hero": {
+      "eyebrow": "Official Bookstore of Algerian Author Lola DZ",
+      "headline": "Loladz Library — Where Gothic Horror & Mystery Come Alive",
+      "subheadline": "Order Lola DZ's original books with Cash on Delivery across all 58 Algerian wilayas, or shop The Bride of the Casbah worldwide on Amazon.",
+      "ctaAlgeria": "Shop Inside Algeria",
+      "ctaInternational": "Shop Amazon KDP",
+      "imageAlt": "Loladz Library — Lola DZ at her candlelit study desk surrounded by her five books: Al-Jinn, Rechaa, Arousset El Kasba, Dinator, and Melikana",
+      "dataSaverBadge": "Data-saver mode — lightweight static artwork",
+      "animatedBadge": "Smooth animated edition"
+    },
+    "regionSwitcher": {
+      "label": "Choose your delivery region",
+      "algeriaTitle": "Algeria Delivery",
+      "algeriaSubtitle": "All 58 Wilayas · Cash on Delivery (COD)",
+      "internationalTitle": "International / Amazon KDP",
+      "internationalSubtitle": "Worldwide editions of Arousset El Kasba"
+    },
+    "catalog": {
+      "sectionEyebrow": "Official Lola DZ Collection",
+      "sectionTitle": "Algeria Bookstore",
+      "sectionSubtitle": "Build your multi-book order with Cash on Delivery across all 58 Algerian wilayas.",
+      "bestSeller": "Best Seller",
+      "available": "In Stock",
+      "comingSoon": "Coming Soon",
+      "currency": "DZD",
+      "addToCart": "Add to Cart",
+      "inCart": "In Cart",
+      "remove": "Remove",
+      "increaseQty": "Increase quantity",
+      "decreaseQty": "Decrease quantity",
+      "pages": "pages",
+      "notifyUnavailable": "Coming Soon"
+    },
+    "checkout": {
+      "title": "Your Cart & Checkout",
+      "emptyTitle": "Your cart is currently empty",
+      "emptySubtitle": "Add one or more books from the catalog to complete your Cash on Delivery order.",
+      "itemsCount": "Books",
+      "signatureTitle": "Free Author Signature & Dedication",
+      "signatureBadge": "Free",
+      "signatureHint": "Request Lola DZ's personal hand-signed autograph at no extra cost.",
+      "dedicationLabel": "Dedication Name (optional)",
+      "dedicationPlaceholder": "e.g., For Sarah, For Amine…",
+      "customerSectionTitle": "Delivery Details",
+      "fullNameLabel": "Full Name",
+      "fullNamePlaceholder": "Your full name",
+      "phoneLabel": "Algerian Phone Number",
+      "phonePlaceholder": "05XX XX XX XX or +213...",
+      "phoneHint": "Starts with 05, 06, 07, or +213",
+      "wilayaLabel": "Wilaya (All 58 Wilayas)",
+      "wilayaPlaceholder": "Select your wilaya",
+      "deliveryMethodLabel": "Delivery Method",
+      "homeDelivery": "Home Delivery",
+      "stopDeskDelivery": "Stop Desk Pickup",
+      "stopDeskUnavailable": "Stop Desk pickup is not available in this wilaya — Home Delivery is selected.",
+      "communeLabel": "Commune / Municipality",
+      "communePlaceholder": "Your commune",
+      "addressLabel": "Full Street Address",
+      "addressPlaceholder": "Neighborhood, street, building…",
+      "addressOptionalStopDesk": "Extra notes (optional for Stop Desk pickup)",
+      "booksSubtotal": "Books Subtotal",
+      "deliveryFee": "Delivery Fee",
+      "signatureFee": "Author Signature",
+      "free": "Free",
+      "total": "Total Due",
+      "codNotice": "Cash on Delivery (COD) — pay only when your books arrive",
+      "submitOrder": "Place Order",
+      "submitting": "Confirming your order…",
+      "clearCart": "Clear Cart"
+    },
+    "upsell": {
+      "eyebrow": "Bundle Offer · Same Delivery Fee",
+      "question": "Would you also like to add El Mutamarid (Halim) books to your order? (Same delivery fee!)",
+      "authorLabel": "Abd El Halim Badrane — El Mutamarid",
+      "sameDeliveryBadge": "Same delivery fee — no extra shipping charge",
+      "exploreButton": "Yes, view Halim's books",
+      "skipButton": "No thanks, confirm my order now",
+      "confirmButton": "Continue & Confirm Order",
+      "addedBadge": "Added ✓",
+      "saveLabel": "Save",
+      "halimBooksAdded": "Halim books added",
+      "close": "Close"
+    },
+    "errors": {
+      "emptyCart": "Please add at least one book to your cart.",
+      "invalidName": "Please enter your full name (at least 2 characters).",
+      "invalidPhone": "Invalid phone number. Enter a valid Algerian mobile number (05/06/07 or +213).",
+      "invalidWilaya": "Please select your wilaya.",
+      "invalidCommune": "Please enter your commune.",
+      "invalidAddress": "Please enter your full street address for Home Delivery.",
+      "stopDeskNotAvailable": "Stop Desk pickup is unavailable for the selected wilaya.",
+      "networkError": "Could not reach the server. Please try again.",
+      "serverError": "Something went wrong while placing your order. Please verify your details and retry.",
+      "unavailableBook": "One of the books in your cart is currently unavailable."
+    },
+    "international": {
+      "eyebrow": "Worldwide Distribution via Amazon KDP",
+      "title": "Arousset El Kasba — International Editions",
+      "subtitle": "Living outside Algeria? Choose your reading language and book format, then select your local Amazon marketplace.",
+      "selectLanguageLabel": "Choose Book Language",
+      "exclusiveBadge": "Available internationally exclusively for Arousset El Kasba",
+      "kindleOnlyBadge": "Kindle eBook only for Arabic",
+      "available": "Available on Amazon",
+      "comingSoon": "Coming Soon",
+      "notSupported": "Not supported for Arabic on KDP",
+      "buyOnAmazon": "Buy on Amazon",
+      "asinLabel": "ASIN",
+      "formats": {
+        "kindle": {
+          "title": "Kindle eBook",
+          "description": "Instant digital download for Kindle e-readers or the free Kindle app."
+        },
+        "paperback": {
+          "title": "Paperback",
+          "description": "Printed and fulfilled directly by Amazon to your doorstep."
+        },
+        "hardcover": {
+          "title": "Hardcover",
+          "description": "Collector's rigid-cover edition crafted to last on your shelf."
+        }
+      },
+      "modal": {
+        "title": "Choose Your Amazon Marketplace",
+        "subtitle": "Opens the official Amazon product page in a new tab.",
+        "close": "Close",
+        "openStore": "Open"
+      }
+    },
+    "merci": {
+      "eyebrow": "Order Confirmed",
+      "title": "Thank You for Ordering from Loladz Library!",
+      "subtitle": "Your order has been received. Our team will contact you shortly by phone to confirm shipment.",
+      "orderRef": "Order Reference",
+      "orderDate": "Order Date",
+      "customerInfo": "Recipient Details",
+      "itemsTitle": "Ordered Books",
+      "signatureIncluded": "Includes Lola DZ's signature",
+      "dedicationTo": "Dedicated to",
+      "paymentMethod": "Cash on Delivery (COD)",
+      "printReceipt": "Print Receipt",
+      "backToStore": "Return to Bookstore",
+      "noOrderTitle": "No recent order receipt found",
+      "noOrderSubtitle": "Your session does not contain a completed order receipt. Return to the bookstore to browse Lola DZ's catalog."
+    },
+    "footer": {
+      "about": "Loladz Library is the official online bookstore dedicated exclusively to Algerian author Lola DZ.",
+      "algeriaCoverage": "Reliable Cash on Delivery across all 58 Algerian wilayas",
+      "internationalCoverage": "Official international editions across 14 Amazon marketplaces",
+      "rights": "All rights reserved"
+    }
+  }
+}

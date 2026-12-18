@@ -1,0 +1,152 @@
+[
+  {
+    "id": "arousset-el-kasba",
+    "slug": "arousset-el-kasba",
+    "title": {
+      "ar": "عروسة القصبة",
+      "fr": "Arousset El Kasba",
+      "en": "Arousset El Kasba"
+    },
+    "subtitle": {
+      "ar": "رواية رعب وغموض من أعماق القصبة",
+      "fr": "Roman d'horreur et de mystère au cœur de la Casbah",
+      "en": "A gothic horror & mystery novel from the depths of the Casbah"
+    },
+    "description": {
+      "ar": "في أزقة القصبة العتيقة حيث تتردد أصداء الأساطير المنسيّة، تنكشف حكاية عروسة لا يهدأ طيفها إلا بكشف السر المدفون خلف الجدران الحجرية.",
+      "fr": "Dans les ruelles séculaires de la Casbah d'Alger où résonnent les légendes oubliées, le destin d'une mariée spectrale réveille un secret enfoui dans la pierre.",
+      "en": "Within the ancient alleys of the Casbah of Algiers, where forgotten legends whisper at dusk, a spectral bride awakens a secret sealed in stone."
+    },
+    "genre": {
+      "ar": "رواية رعب",
+      "fr": "Roman d'horreur",
+      "en": "Horror Novel"
+    },
+    "priceDzd": 1200,
+    "available": true,
+    "bestSeller": true,
+    "coverWebp": "/assets/books/arousset-el-kasba.webp",
+    "coverJpg": "/assets/books/arousset-el-kasba.jpg",
+    "pages": 240
+  },
+  {
+    "id": "rechaa",
+    "slug": "rechaa",
+    "title": {
+      "ar": "رعشة",
+      "fr": "Rechaa",
+      "en": "Rechaa"
+    },
+    "subtitle": {
+      "ar": "لولا تحكي لأطفالنا… قصص تشويق لحماية الأطفال",
+      "fr": "Lola raconte à nos enfants… récits captivants de prévention",
+      "en": "Lola tells our children… gripping cautionary mystery tales"
+    },
+    "description": {
+      "ar": "ماذا لو ساعدتنا القصص الشيّقة على حماية أطفالنا؟ عمل إنساني مشوّق يجمع بين الحكاية والوعي بأسلوب لولا القريب من القلوب.",
+      "fr": "Et si des récits palpitants aidaient à protéger nos enfants ? Un ouvrage tendre et haletant mêlant frisson narratif et éveil à la vigilance.",
+      "en": "What if thrilling stories could help keep our children safe? A poignant, suspenseful collection blending storytelling and awareness in Lola's signature voice."
+    },
+    "genre": {
+      "ar": "قصص تشويق للناشئة",
+      "fr": "Récits jeunesse & suspense",
+      "en": "Youth Suspense Tales"
+    },
+    "priceDzd": 1000,
+    "available": true,
+    "bestSeller": true,
+    "coverWebp": "/assets/books/rechaa.webp",
+    "coverJpg": "/assets/books/rechaa.jpg",
+    "pages": 180
+  },
+  {
+    "id": "al-jinn",
+    "slug": "al-jinn",
+    "title": {
+      "ar": "الجن",
+      "fr": "Al-Jinn",
+      "en": "Al-Jinn"
+    },
+    "subtitle": {
+      "ar": "مجموعة قصص مرعبة — قصص لولا",
+      "fr": "Recueil d'histoires d'horreur — Histoires de Lola",
+      "en": "A haunting horror anthology — Stories by Lola"
+    },
+    "description": {
+      "ar": "مجموعة قصص مرعبة مستلهمة من حكايات الليل والهمسات الماورائية، تأخذك إلى عوالم خفية تتقاطع فيها الحقيقة بالظلال.",
+      "fr": "Un recueil d'histoires terrifiantes inspirées des veillées nocturnes et du folklore occulte, là où le réel bascule dans l'ombre.",
+      "en": "A chilling anthology of horror stories drawn from midnight folklore and unseen realms where everyday reality fractures into shadow."
+    },
+    "genre": {
+      "ar": "مجموعة قصص مرعبة",
+      "fr": "Anthologie d'horreur",
+      "en": "Horror Anthology"
+    },
+    "priceDzd": 1000,
+    "available": true,
+    "bestSeller": false,
+    "coverWebp": "/assets/books/al-jinn.webp",
+    "coverJpg": "/assets/books/al-jinn.jpg",
+    "pages": 210
+  },
+  {
+    "id": "melikana",
+    "slug": "melikana",
+    "title": {
+      "ar": "مليكانا",
+      "fr": "Melikana",
+      "en": "Melikana"
+    },
+    "subtitle": {
+      "ar": "رواية غموض ورعب قادمة قريباً",
+      "fr": "Roman sombre et surnaturel — Bientôt disponible",
+      "en": "Dark supernatural novel — Coming soon"
+    },
+    "description": {
+      "ar": "رحلة قوطية مشحونة بالتوتر إلى عوالم ملعونة حيث تتشابك الأقدار ولا مفر من الحقيقة المختبئة في الظلام.",
+      "fr": "Une plongée gothique d'une intensité rare dans un univers maudit où chaque page rapproche d'une vérité glaçante.",
+      "en": "A dark gothic descent into a cursed realm where fates collide and every candlelit clue draws nearer to a terrifying truth."
+    },
+    "genre": {
+      "ar": "رواية رعب قوطي",
+      "fr": "Roman gothique",
+      "en": "Gothic Novel"
+    },
+    "priceDzd": 1600,
+    "available": false,
+    "bestSeller": false,
+    "coverWebp": "/assets/books/melikana.webp",
+    "coverJpg": "/assets/books/melikana.jpg",
+    "pages": 320
+  },
+  {
+    "id": "dinator",
+    "slug": "dinator",
+    "title": {
+      "ar": "ديناتور",
+      "fr": "Dinator",
+      "en": "Dinator"
+    },
+    "subtitle": {
+      "ar": "رواية إثارة وغموض قادمة قريباً",
+      "fr": "Thriller psychologique et surnaturel — Bientôt disponible",
+      "en": "Psychological & supernatural thriller — Coming soon"
+    },
+    "description": {
+      "ar": "بين دقات الساعة المتوقفة والغابة الموحشة، تبدأ مطاردة نفسية لا ترحم تضع الزمن والذاكرة على المحك.",
+      "fr": "Entre le tic-tac d'une montre brisée et la lisière d'une forêt ténébreuse, une traque psychologique implacable commence.",
+      "en": "Between a stopped pocket watch and a haunted forest edge, a relentless psychological mystery puts time and memory on trial."
+    },
+    "genre": {
+      "ar": "رواية غموض وإثارة",
+      "fr": "Thriller & mystère",
+      "en": "Mystery Thriller"
+    },
+    "priceDzd": 1000,
+    "available": false,
+    "bestSeller": false,
+    "coverWebp": "/assets/books/dinator.webp",
+    "coverJpg": "/assets/books/dinator.jpg",
+    "pages": 224
+  }
+]

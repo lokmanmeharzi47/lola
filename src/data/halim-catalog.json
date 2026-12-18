@@ -1,0 +1,241 @@
+[
+  {
+    "id": "el-mutamarid-x",
+    "slug": "el-mutamarid-x",
+    "author": {
+      "ar": "عبد الحليم بدران — المتمرد",
+      "fr": "Abd El Halim Badrane — El Mutamarid",
+      "en": "Abd El Halim Badrane — El Mutamarid"
+    },
+    "title": {
+      "ar": "المتمرد X",
+      "fr": "El Mutamarid X",
+      "en": "El Mutamarid X"
+    },
+    "subtitle": {
+      "ar": "الأكثر طلباً في سلسلة المتمرد",
+      "fr": "Le titre phare de la série El Mutamarid",
+      "en": "The signature bestseller of the El Mutamarid series"
+    },
+    "description": {
+      "ar": "ملف غامض وجريء يكشف دهاليز النفس البشرية والتمرد الفكري بأسلوب عبد الحليم بدران المشوّق.",
+      "fr": "Un récit sombre et incisif au cœur de la psychologie humaine, signé Abd El Halim Badrane.",
+      "en": "A bold, gripping plunge into the labyrinth of the human mind by Abd El Halim Badrane."
+    },
+    "genre": {
+      "ar": "إثارة نفسية",
+      "fr": "Thriller psychologique",
+      "en": "Psychological Thriller"
+    },
+    "priceDzd": 1200,
+    "available": true,
+    "bestSeller": true,
+    "coverWebp": "/assets/books/el-mutamarid-x.webp",
+    "coverJpg": "/assets/books/el-mutamarid-x.jpg"
+  },
+  {
+    "id": "el-mutamarid-trilogy-pack",
+    "slug": "el-mutamarid-trilogy-pack",
+    "author": {
+      "ar": "عبد الحليم بدران — المتمرد",
+      "fr": "Abd El Halim Badrane — El Mutamarid",
+      "en": "Abd El Halim Badrane — El Mutamarid"
+    },
+    "title": {
+      "ar": "باك ثلاثية المتمرد (3 كتب)",
+      "fr": "Pack Trilogie El Mutamarid (3 livres)",
+      "en": "El Mutamarid Trilogy Pack (3 Books)"
+    },
+    "subtitle": {
+      "ar": "المتمرد 1 + المتمرد 2 + المتمرد 3 — وفّر 500 دج",
+      "fr": "El Mutamarid 1 + 2 + 3 — Économisez 500 DZD",
+      "en": "El Mutamarid 1 + 2 + 3 — Save 500 DZD"
+    },
+    "description": {
+      "ar": "احصل على الأجزاء الثلاثة الكاملة من سلسلة المتمرد في عرض واحد خاص بسعر مخفّض.",
+      "fr": "Réunissez les trois tomes complets de la trilogie El Mutamarid dans un coffret avantageux.",
+      "en": "Own all three volumes of the El Mutamarid trilogy together in one special value bundle."
+    },
+    "genre": {
+      "ar": "عرض الثلاثية",
+      "fr": "Pack Trilogie",
+      "en": "Trilogy Bundle"
+    },
+    "priceDzd": 2500,
+    "savingsDzd": 500,
+    "available": true,
+    "bestSeller": true,
+    "coverWebp": "/assets/books/el-mutamarid-trilogy-pack.webp",
+    "coverJpg": "/assets/books/el-mutamarid-trilogy-pack.jpg"
+  },
+  {
+    "id": "el-mutamarid-1",
+    "slug": "el-mutamarid-1",
+    "author": {
+      "ar": "عبد الحليم بدران — المتمرد",
+      "fr": "Abd El Halim Badrane — El Mutamarid",
+      "en": "Abd El Halim Badrane — El Mutamarid"
+    },
+    "title": {
+      "ar": "المتمرد 1 (الجلسة رقم 77)",
+      "fr": "El Mutamarid 1 (Séance N° 77)",
+      "en": "El Mutamarid 1 (Session #77)"
+    },
+    "subtitle": {
+      "ar": "الجزء الأول من ثلاثية المتمرد",
+      "fr": "Tome 1 de la trilogie El Mutamarid",
+      "en": "Book 1 of the El Mutamarid Trilogy"
+    },
+    "description": {
+      "ar": "بداية الجلسات النفسية الغامضة التي أطلقت عالم المتمرد وأسرت آلاف القرّاء.",
+      "fr": "Le premier tome culte qui ouvre les dossiers troublants de la séance n° 77.",
+      "en": "The opening volume that launched the El Mutamarid phenomenon with Session #77."
+    },
+    "genre": {
+      "ar": "غموض ونفسية",
+      "fr": "Mystère & psychologie",
+      "en": "Psychological Mystery"
+    },
+    "priceDzd": 1000,
+    "available": true,
+    "bestSeller": false,
+    "coverWebp": "/assets/books/el-mutamarid-1.webp",
+    "coverJpg": "/assets/books/el-mutamarid-1.jpg"
+  },
+  {
+    "id": "el-mutamarid-2",
+    "slug": "el-mutamarid-2",
+    "author": {
+      "ar": "عبد الحليم بدران — المتمرد",
+      "fr": "Abd El Halim Badrane — El Mutamarid",
+      "en": "Abd El Halim Badrane — El Mutamarid"
+    },
+    "title": {
+      "ar": "المتمرد 2 (الاعتراف والفضيحة)",
+      "fr": "El Mutamarid 2 (L'Aveu et le Scandale)",
+      "en": "El Mutamarid 2 (Confession & Scandal)"
+    },
+    "subtitle": {
+      "ar": "الجزء الثاني من ثلاثية المتمرد",
+      "fr": "Tome 2 de la trilogie El Mutamarid",
+      "en": "Book 2 of the El Mutamarid Trilogy"
+    },
+    "description": {
+      "ar": "اعترافات صادمة تكشف خيوطاً جديدة ومفاجآت تقلب موازين القصة.",
+      "fr": "Des révélations choc qui font basculer toute l'enquête psychologique.",
+      "en": "Explosive confessions that twist every thread of the story in unexpected directions."
+    },
+    "genre": {
+      "ar": "غموض ونفسية",
+      "fr": "Mystère & psychologie",
+      "en": "Psychological Mystery"
+    },
+    "priceDzd": 1000,
+    "available": true,
+    "bestSeller": false,
+    "coverWebp": "/assets/books/el-mutamarid-2.webp",
+    "coverJpg": "/assets/books/el-mutamarid-2.jpg"
+  },
+  {
+    "id": "el-mutamarid-3",
+    "slug": "el-mutamarid-3",
+    "author": {
+      "ar": "عبد الحليم بدران — المتمرد",
+      "fr": "Abd El Halim Badrane — El Mutamarid",
+      "en": "Abd El Halim Badrane — El Mutamarid"
+    },
+    "title": {
+      "ar": "المتمرد 3 (شيزوفرينيا)",
+      "fr": "El Mutamarid 3 (Schizophrénie)",
+      "en": "El Mutamarid 3 (Schizophrenia)"
+    },
+    "subtitle": {
+      "ar": "الجزء الثالث من ثلاثية المتمرد",
+      "fr": "Tome 3 de la trilogie El Mutamarid",
+      "en": "Book 3 of the El Mutamarid Trilogy"
+    },
+    "description": {
+      "ar": "الذروة النفسية للثلاثية حيث تتشابك الحقيقة بالوهم في مواجهة أخيرة مشحونة بالتوتر.",
+      "fr": "Le final haletant de la trilogie où réel et illusion s'entrechoquent.",
+      "en": "The tense climax of the trilogy where reality and illusion collide."
+    },
+    "genre": {
+      "ar": "إثارة نفسية",
+      "fr": "Thriller psychologique",
+      "en": "Psychological Thriller"
+    },
+    "priceDzd": 1000,
+    "available": true,
+    "bestSeller": false,
+    "coverWebp": "/assets/books/el-mutamarid-3.webp",
+    "coverJpg": "/assets/books/el-mutamarid-3.jpg"
+  },
+  {
+    "id": "al-mushannaq",
+    "slug": "al-mushannaq",
+    "author": {
+      "ar": "عبد الحليم بدران — المتمرد",
+      "fr": "Abd El Halim Badrane — El Mutamarid",
+      "en": "Abd El Halim Badrane — El Mutamarid"
+    },
+    "title": {
+      "ar": "المشنق",
+      "fr": "Al Mushannaq",
+      "en": "Al Mushannaq"
+    },
+    "subtitle": {
+      "ar": "رواية غموض ورعب بقلم حليم",
+      "fr": "Roman sombre et mystérieux par Halim",
+      "en": "A dark mystery & suspense novel by Halim"
+    },
+    "description": {
+      "ar": "عمل أدبي قاتم ومشوّق يحبس الأنفاس منذ الصفحة الأولى وحتى النهاية غير المتوقعة.",
+      "fr": "Un suspense noir haletant de la première page jusqu'au dénouement inattendu.",
+      "en": "A haunting dark thriller that keeps you hooked from the opening page to its final twist."
+    },
+    "genre": {
+      "ar": "رواية غموض",
+      "fr": "Roman à suspense",
+      "en": "Dark Suspense"
+    },
+    "priceDzd": 1000,
+    "available": true,
+    "bestSeller": false,
+    "coverWebp": "/assets/books/al-mushannaq.webp",
+    "coverJpg": "/assets/books/al-mushannaq.jpg"
+  },
+  {
+    "id": "sigara-afdal-min-wajhik",
+    "slug": "sigara-afdal-min-wajhik",
+    "author": {
+      "ar": "عبد الحليم بدران — المتمرد",
+      "fr": "Abd El Halim Badrane — El Mutamarid",
+      "en": "Abd El Halim Badrane — El Mutamarid"
+    },
+    "title": {
+      "ar": "سيجارة أفضل من وجهك",
+      "fr": "Sigara Afdal Min Wajhik",
+      "en": "Sigara Afdal Min Wajhik"
+    },
+    "subtitle": {
+      "ar": "نصوص جريئة وساخرة بقلم حليم",
+      "fr": "Textes audacieux et incisifs par Halim",
+      "en": "Bold, sharp-edged literary pieces by Halim"
+    },
+    "description": {
+      "ar": "كتاب لاذع ومباشر يجمع بين السخرية السوداء والواقعية الجريئة بأسلوب المتمرد الفريد.",
+      "fr": "Un livre franc et mordant mêlant ironie noire et regard sans filtre sur le quotidien.",
+      "en": "Unfiltered dark irony and candid reflections written in El Mutamarid's unmistakable voice."
+    },
+    "genre": {
+      "ar": "أدب ساخر وجريء",
+      "fr": "Essais & satire noire",
+      "en": "Dark Satire"
+    },
+    "priceDzd": 1000,
+    "available": true,
+    "bestSeller": false,
+    "coverWebp": "/assets/books/sigara-afdal-min-wajhik.webp",
+    "coverJpg": "/assets/books/sigara-afdal-min-wajhik.jpg"
+  }
+]

@@ -1,0 +1,271 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+
+  /* Dark Gothic Obsidian Palette — #000000 canvas blends seamlessly with dark hero GIF */
+  --surface-950: #000000;
+  --surface-900: #0e0a10;
+  --surface-850: #150f18;
+  --surface-800: #1d1522;
+  --surface-700: #2c1f30;
+
+  --crimson-950: #3a0812;
+  --crimson-900: #5c0d1b;
+  --crimson-700: #9f1239;
+  --crimson-600: #c81e3a;
+  --crimson-500: #e11d48;
+  --crimson-400: #fb7185;
+
+  --gold-600: #a67c32;
+  --gold-500: #c89d4a;
+  --gold-400: #e4c078;
+  --gold-300: #f3dba2;
+  --gold-200: #faeccc;
+
+  --ink-100: #f7efe2;
+  --ink-200: #dfd2be;
+  --ink-300: #b8a794;
+  --ink-400: #8f7e6d;
+
+  --card-bg-from: rgba(22, 15, 26, 0.96);
+  --card-bg-to: rgba(12, 8, 15, 0.99);
+  --card-border: rgba(228, 192, 120, 0.18);
+  --card-border-hover: rgba(228, 192, 120, 0.38);
+
+  --avail-bg: rgba(6, 78, 59, 0.65);
+  --avail-border: rgba(16, 185, 129, 0.38);
+  --avail-text: #6ee7b7;
+  --avail-dot: #34d399;
+  --success-text: #34d399;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* Clean White & High-Contrast Literary Ink Palette */
+  --surface-950: #ffffff;
+  --surface-900: #f8f5f0;
+  --surface-850: #f2ede4;
+  --surface-800: #eae2d6;
+  --surface-700: #d6cbb9;
+
+  --crimson-950: #fdecef;
+  --crimson-900: #5c0d1b;
+  --crimson-700: #991334;
+  --crimson-600: #b81632;
+  --crimson-500: #cc1937;
+  --crimson-400: #9e112b;
+
+  --gold-600: #5c3d0c;
+  --gold-500: #6b4810;
+  --gold-400: #734d11;
+  --gold-300: #57390a;
+  --gold-200: #1a1114;
+
+  --ink-100: #0f0a0d;
+  --ink-200: #1f171c;
+  --ink-300: #33272e;
+  --ink-400: #4a3d45;
+
+  --card-bg-from: rgba(255, 255, 255, 0.99);
+  --card-bg-to: rgba(249, 246, 240, 1);
+  --card-border: rgba(115, 77, 17, 0.24);
+  --card-border-hover: rgba(115, 77, 17, 0.5);
+
+  --avail-bg: rgba(209, 250, 229, 0.95);
+  --avail-border: rgba(5, 150, 105, 0.4);
+  --avail-text: #065f46;
+  --avail-dot: #059669;
+  --success-text: #047857;
+}
+
+@theme inline {
+  --color-obsidian-950: var(--surface-950);
+  --color-obsidian-900: var(--surface-900);
+  --color-obsidian-850: var(--surface-850);
+  --color-obsidian-800: var(--surface-800);
+  --color-obsidian-700: var(--surface-700);
+
+  --color-crimson-950: var(--crimson-950);
+  --color-crimson-900: var(--crimson-900);
+  --color-crimson-700: var(--crimson-700);
+  --color-crimson-600: var(--crimson-600);
+  --color-crimson-500: var(--crimson-500);
+  --color-crimson-400: var(--crimson-400);
+
+  --color-gold-600: var(--gold-600);
+  --color-gold-500: var(--gold-500);
+  --color-gold-400: var(--gold-400);
+  --color-gold-300: var(--gold-300);
+  --color-gold-200: var(--gold-200);
+
+  --color-parchment-100: var(--ink-100);
+  --color-parchment-200: var(--ink-200);
+  --color-parchment-300: var(--ink-300);
+  --color-parchment-400: var(--ink-400);
+
+  --font-arabic-display: var(--font-amiri), Georgia, serif;
+  --font-arabic-sans: var(--font-cairo), system-ui, sans-serif;
+  --font-latin-display: var(--font-cinzel), Georgia, serif;
+  --font-latin-sans: var(--font-jakarta), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--surface-950);
+    color: var(--ink-100);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--surface-950);
+    color: var(--ink-100);
+    min-height: 100dvh;
+    font-family: var(--font-arabic-sans);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  html[lang="fr"] body,
+  html[lang="en"] body {
+    font-family: var(--font-latin-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-arabic-display);
+  }
+
+  html[lang="fr"] h1,
+  html[lang="fr"] h2,
+  html[lang="fr"] h3,
+  html[lang="fr"] .font-display,
+  html[lang="en"] h1,
+  html[lang="en"] h2,
+  html[lang="en"] h3,
+  html[lang="en"] .font-display {
+    font-family: var(--font-latin-display);
+  }
+
+  ::selection {
+    background-color: rgba(200, 30, 58, 0.38);
+    color: var(--ink-100);
+  }
+}
+
+.gothic-card {
+  background: linear-gradient(180deg, var(--card-bg-from) 0%, var(--card-bg-to) 100%);
+  border: 1px solid var(--card-border);
+  transition: background 200ms ease, border-color 200ms ease;
+}
+
+.gothic-card:hover {
+  border-color: var(--card-border-hover);
+}
+
+.badge-available {
+  background-color: var(--avail-bg);
+  border-color: var(--avail-border);
+  color: var(--avail-text);
+}
+
+.badge-available-dot {
+  background-color: var(--avail-dot);
+}
+
+.text-success-accent {
+  color: var(--success-text);
+}
+
+.gold-divider {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(200, 157, 74, 0.45) 50%,
+    transparent 100%
+  );
+}
+
+/* Softly feathers only the outermost edges of the light-mode hero media into pure #ffffff */
+.hero-light-feather {
+  background-image:
+    linear-gradient(to right, #ffffff 0%, rgba(255, 255, 255, 0.65) 1.8%, transparent 5%),
+    linear-gradient(to left, #ffffff 0%, rgba(255, 255, 255, 0.65) 1.8%, transparent 5%),
+    linear-gradient(to bottom, #ffffff 0%, rgba(255, 255, 255, 0.45) 1%, transparent 2.8%),
+    linear-gradient(to top, #ffffff 0%, rgba(255, 255, 255, 0.5) 1%, transparent 2.8%);
+}
+
+@keyframes loladz-ring-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loladz-quill-breathe {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.94;
+  }
+  50% {
+    transform: translateY(-2.5px) scale(1.03);
+    opacity: 1;
+  }
+}
+
+@keyframes loladz-bar-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.loladz-loader-ring {
+  transform-origin: center;
+  animation: loladz-ring-spin 2.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.loladz-loader-quill {
+  animation: loladz-quill-breathe 1.8s ease-in-out infinite;
+}
+
+.loladz-loader-bar {
+  animation: loladz-bar-sweep 1.25s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body,
+  .gothic-card {
+    transition: none;
+  }
+
+  .loladz-loader-ring,
+  .loladz-loader-quill,
+  .loladz-loader-bar {
+    animation: none;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
