@@ -5,6 +5,21 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [
+          {
+            type: "host",
+            value: "loladzlibrary\\.vercel\\.app",
+          },
+        ],
+        destination: "https://loladztelling.com/lola",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
