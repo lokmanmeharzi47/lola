@@ -14,12 +14,12 @@ interface WhatsAppIconProps {
 export function WhatsAppIcon({ className = "h-6 w-6" }: WhatsAppIconProps) {
   return (
     <svg
-      viewBox="0 0 24 24"
+      viewBox="0 0 16 16"
       fill="currentColor"
       className={className}
       aria-hidden="true"
     >
-      <path d="M12.031 2C6.504 2 2.008 6.494 2.006 12.02c0 1.766.462 3.49 1.339 5.01L1.92 22.23l5.324-1.396a9.97 9.97 0 0 0 4.783 1.219h.004c5.525 0 10.022-4.496 10.024-10.024A9.96 9.96 0 0 0 19.12 4.94 9.96 9.96 0 0 0 12.03 2Zm0 1.692c4.595 0 8.332 3.738 8.33 8.333-.002 4.595-3.739 8.331-8.331 8.331h-.003a8.3 8.3 0 0 1-4.236-1.158l-.304-.18-3.16.828.843-3.08-.198-.315a8.27 8.27 0 0 1-1.273-4.428c.002-4.595 3.74-8.331 8.332-8.331Zm-2.55 3.816c-.196 0-.514.074-.783.368-.27.295-1.028 1.005-1.028 2.452 0 1.446 1.053 2.844 1.2 3.04.147.196 2.032 3.255 5.017 4.432 2.482.978 2.987.783 3.525.734.539-.049 1.738-.71 1.983-1.396.245-.686.245-1.274.172-1.397-.074-.123-.27-.196-.564-.343s-1.738-.858-2.008-.956c-.27-.098-.465-.147-.661.147-.196.294-.759.956-.93 1.152-.172.196-.343.22-.637.074-.294-.147-1.241-.458-2.364-1.46-.874-.78-1.464-1.743-1.635-2.037-.172-.294-.018-.453.129-.6.132-.132.294-.343.441-.515.147-.172.196-.294.294-.49.098-.196.049-.368-.024-.515-.074-.147-.644-1.601-.905-2.183-.232-.517-.47-.455-.661-.464-.171-.008-.368-.01-.564-.01Z" />
+      <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232" />
     </svg>
   );
 }
@@ -39,7 +39,7 @@ export function WhatsAppFloatingButton({ lang }: WhatsAppFloatingButtonProps) {
       data-testid="whatsapp-floating-button"
       aria-label={`${t.whatsapp.label} (${WHATSAPP_RAW_PHONE})`}
       title={`${t.whatsapp.label} · ${WHATSAPP_DISPLAY_PHONE}`}
-      className="no-print group fixed end-5 bottom-5 z-40 inline-flex h-13 w-13 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/40 ring-2 ring-white/25 transition-all duration-200 hover:scale-105 hover:bg-[#1EBE5D] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian-950 sm:h-14 sm:w-14"
+      className="no-print group fixed end-4 bottom-4 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/40 ring-2 ring-white/25 transition-all duration-200 hover:scale-105 hover:bg-[#1EBE5D] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian-950 sm:end-5 sm:bottom-5 sm:h-14 sm:w-14"
     >
       <span className="pointer-events-none absolute end-full me-2.5 hidden items-center gap-2 whitespace-nowrap rounded-full border border-gold-400/30 bg-obsidian-900/95 px-3.5 py-2 text-xs font-semibold text-parchment-100 opacity-0 shadow-lg backdrop-blur-md transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 sm:inline-flex">
         <span>{t.whatsapp.shortLabel}</span>
@@ -48,7 +48,7 @@ export function WhatsAppFloatingButton({ lang }: WhatsAppFloatingButtonProps) {
         </span>
       </span>
 
-      <WhatsAppIcon className="h-7 w-7" />
+      <WhatsAppIcon className="h-6 w-6 sm:h-7 sm:w-7" />
     </a>
   );
 }

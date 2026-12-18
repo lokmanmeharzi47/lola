@@ -5,19 +5,30 @@ import type { Language } from "@/lib/types";
 interface BrandMarkProps {
   lang: Language;
   compact?: boolean;
+  responsiveCompact?: boolean;
 }
 
-export function BrandMark({ lang, compact = false }: BrandMarkProps) {
+export function BrandMark({
+  lang,
+  compact = false,
+  responsiveCompact = false,
+}: BrandMarkProps) {
   return (
-    <div className="inline-flex items-center gap-3 select-none">
+    <div
+      className={`inline-flex min-w-0 items-center select-none ${
+        responsiveCompact ? "gap-1.5 sm:gap-3" : "gap-3"
+      }`}
+    >
       <div
-        className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold-400/40 bg-obsidian-900"
+        className={`relative flex shrink-0 items-center justify-center rounded-full border border-gold-400/40 bg-obsidian-900 ${
+          responsiveCompact ? "h-8 w-8 sm:h-10 sm:w-10" : "h-10 w-10"
+        }`}
         aria-hidden="true"
       >
         {/* Golden Quill Emblem inspired by IMG_4234 artwork */}
         <svg
           viewBox="0 0 36 36"
-          className="h-6 w-6"
+          className={responsiveCompact ? "h-5 w-5 sm:h-6 sm:w-6" : "h-6 w-6"}
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >
@@ -56,12 +67,30 @@ export function BrandMark({ lang, compact = false }: BrandMarkProps) {
         </svg>
       </div>
 
-      <div className="flex flex-col leading-tight">
-        <span className="font-display text-lg font-bold tracking-wide text-gold-300 sm:text-xl">
-          {lang === "ar" ? "مكتبة لولا" : "Loladz Library"}
+      <div className="flex min-w-0 flex-col leading-tight">
+        <span
+          className={`font-display font-bold tracking-wide text-gold-300 ${
+            responsiveCompact
+              ? "truncate text-sm leading-none sm:text-xl sm:leading-tight"
+              : "text-lg sm:text-xl"
+          }`}
+        >
+          {lang === "ar" ? (
+            "مكتبة لولا"
+          ) : responsiveCompact ? (
+            <>
+              Loladz<span className="hidden min-[420px]:inline"> Library</span>
+            </>
+          ) : (
+            "Loladz Library"
+          )}
         </span>
         {!compact && (
-          <span className="text-[11px] font-medium tracking-[0.14em] text-parchment-300 uppercase">
+          <span
+            className={`text-[11px] font-medium tracking-[0.14em] text-parchment-300 uppercase ${
+              responsiveCompact ? "hidden sm:block" : ""
+            }`}
+          >
             {lang === "ar" ? "Loladz Library" : "مكتبة لولا"}
           </span>
         )}

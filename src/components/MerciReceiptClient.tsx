@@ -126,12 +126,12 @@ export function MerciReceiptClient() {
     <div className="flex min-h-dvh flex-col">
       {/* Minimal Header */}
       <header className="no-print border-b border-gold-400/15 bg-obsidian-950/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-          <Link href="/" className="rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400">
-            <BrandMark lang={lang} />
+        <div className="mx-auto flex max-w-4xl items-center justify-between gap-2 px-2.5 py-2 sm:gap-4 sm:px-6 sm:py-3.5">
+          <Link href="/" className="min-w-0 shrink rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400">
+            <BrandMark lang={lang} responsiveCompact />
           </Link>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <ThemeToggle
               lang={lang}
               preference={themePreference}
@@ -149,7 +149,7 @@ export function MerciReceiptClient() {
                   type="button"
                   onClick={() => setLang(code)}
                   aria-pressed={lang === code}
-                  className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
+                  className={`inline-flex h-6 items-center justify-center rounded-full px-1.5 text-[11px] font-semibold leading-none transition sm:h-7 sm:px-2.5 sm:text-xs ${
                     lang === code
                       ? "bg-gold-400 text-obsidian-950"
                       : "text-parchment-300 hover:text-gold-300"

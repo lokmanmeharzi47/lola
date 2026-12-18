@@ -40,13 +40,13 @@ export function ThemeToggle({ lang, preference, onChange }: ThemeToggleProps) {
             aria-label={label}
             title={label}
             data-testid={`theme-option-${value}`}
-            className={`inline-flex h-7 w-7 items-center justify-center rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 ${
+            className={`inline-flex h-6 w-6 items-center justify-center rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 sm:h-7 sm:w-7 ${
               isActive
                 ? "bg-gold-400 text-obsidian-950"
                 : "text-parchment-300 hover:text-gold-300"
             }`}
           >
-            <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+            <Icon className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
           </button>
         );
       })}
