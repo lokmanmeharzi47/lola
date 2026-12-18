@@ -133,18 +133,55 @@ export async function forwardOrderToGoogleSheets(
     const response = await fetch(webhookUrl, {
       method: "POST",
       headers,
+      redirect: "follow",
       body: JSON.stringify({
         secret: sharedSecret || undefined,
         order: receipt,
         rows,
       }),
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(15000),
     });
 
+    const contentType = response.headers.get("content-type")?.toLowerCase() ?? "";
+    const rawBody = await response.text().catch(() => "");
+
     if (!response.ok) {
-      console.error("[loladz] Google Sheets webhook returned status:", response.status);
+      console.error(
+        "[loladz] Google Sheets webhook returned status:",
+        response.status,
+        rawBody.slice(0, 200)
+      );
       return "failed";
     }
+
+    // Google Apps Script Web Apps return HTTP 200 even on HTML auth/error pages
+    // or JSON { ok: false, error: "..." } responses — inspect the body to avoid false positives.
+    if (contentType.includes("text/html") || rawBody.trimStart().startsWith("<")) {
+      console.error(
+        "[loladz] Google Sheets webhook returned an unexpected HTML response (check Apps Script deployment access)."
+      );
+      return "failed";
+    }
+
+    if (rawBody.trim().length > 0) {
+      try {
+        const parsed = JSON.parse(rawBody) as {
+          ok?: boolean;
+          error?: string;
+          message?: string;
+        };
+        if (parsed && typeof parsed === "object" && parsed.ok === false) {
+          console.error(
+            "[loladz] Google Sheets webhook rejected order:",
+            parsed.error ?? parsed.message ?? "unknown error"
+          );
+          return "failed";
+        }
+      } catch {
+        // Non-JSON plain-text 200 acknowledgement (e.g. "OK") is allowed
+      }
+    }
+
     return "sent";
   } catch (error) {
     console.error(
@@ -177,12 +214,30 @@ export async function sendTelegramOrderNotification(
           parse_mode: "HTML",
           disable_web_page_preview: true,
         }),
-        signal: AbortSignal.timeout(8000),
+        signal: AbortSignal.timeout(10000),
       }
     );
 
-    if (!response.ok) {
-      console.error("[loladz] Telegram API returned status:", response.status);
+    const rawBody = await response.text().catch(() => "");
+    let parsed: { ok?: boolean; description?: string; error_code?: number } | null = null;
+    if (rawBody.trim().length > 0) {
+      try {
+        parsed = JSON.parse(rawBody) as {
+          ok?: boolean;
+          description?: string;
+          error_code?: number;
+        };
+      } catch {
+        parsed = null;
+      }
+    }
+
+    if (!response.ok || parsed?.ok === false) {
+      console.error(
+        "[loladz] Telegram API error:",
+        response.status,
+        parsed?.description ?? rawBody.slice(0, 200)
+      );
       return "failed";
     }
     return "sent";

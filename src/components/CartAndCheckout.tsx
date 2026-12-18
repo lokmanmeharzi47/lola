@@ -76,6 +76,7 @@ export function CartAndCheckout({
 
   // Stable UUID v4 Idempotency-Key per checkout session (preserved across the pre-confirmation upsell step)
   const idempotencyKeyRef = useRef<string>(generateUuidV4());
+  const submittingRef = useRef<boolean>(false);
 
   const allBooks = useMemo(
     () => [...catalog, ...halimCatalog],
@@ -151,6 +152,10 @@ export function CartAndCheckout({
   }
 
   async function submitOrderToApi() {
+    if (submittingRef.current) {
+      return;
+    }
+
     setSubmitError(null);
 
     if (!validateForm()) {
@@ -158,6 +163,7 @@ export function CartAndCheckout({
       return;
     }
 
+    submittingRef.current = true;
     setIsSubmitting(true);
     try {
       const response = await fetch("/api/orders", {
@@ -181,16 +187,22 @@ export function CartAndCheckout({
         }),
       });
 
-      const data = (await response.json()) as {
+      let data: {
         ok?: boolean;
         order?: OrderReceipt;
         errorCode?: string;
         fieldErrors?: Record<string, string>;
-      };
+      } = {};
+      try {
+        data = (await response.json()) as typeof data;
+      } catch {
+        // Non-JSON gateway/server error response
+      }
 
       if (!response.ok || !data.ok || !data.order) {
-        if (data.fieldErrors) {
+        if (data.fieldErrors && Object.keys(data.fieldErrors).length > 0) {
           setFieldErrors(data.fieldErrors);
+          setIsUpsellOpen(false);
         }
         setSubmitError(resolveErrorMessage(data.errorCode ?? "serverError"));
         return;
@@ -212,6 +224,7 @@ export function CartAndCheckout({
     } catch {
       setSubmitError(t.errors.networkError);
     } finally {
+      submittingRef.current = false;
       setIsSubmitting(false);
     }
   }

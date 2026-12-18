@@ -475,4 +475,91 @@ describe("POST /api/orders route handler", () => {
       expect(row.totalDzd).toBe(5350);
     }
   });
+
+  it("detects HTTP 200 Apps Script JSON/HTML errors and fails with 502 without caching when all channels fail", async () => {
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      const key = generateUuidV4();
+      const payload = {
+        items: [{ bookId: "arousset-el-kasba", quantity: 1 }],
+        customerName: "Amine Benali",
+        phone: "0550123456",
+        wilayaCode: "16",
+        commune: "Hydra",
+        address: "14 Rue Didouche Mourad",
+        deliveryType: "home",
+        authorSignature: false,
+        dedicationName: "",
+        language: "ar",
+        website: "",
+      };
+
+      // Apps Script returns HTTP 200 with { ok: false } and Telegram returns { ok: false }
+      fetchSpy.mockImplementation(async (url: string) => {
+        if (url === "https://example.test/sheets") {
+          return new Response(JSON.stringify({ ok: false, error: "Invalid secret" }), {
+            status: 200,
+            headers: { "Content-Type": "application/json" },
+          });
+        }
+        return new Response(
+          JSON.stringify({ ok: false, description: "Bad Request: chat not found" }),
+          { status: 400, headers: { "Content-Type": "application/json" } }
+        );
+      });
+
+      const failedReq = new Request("http://localhost:3000/api/orders", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Idempotency-Key": key,
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const failedRes = await postOrder(failedReq);
+      expect(failedRes.status).toBe(502);
+      const failedJson = await failedRes.json();
+      expect(failedJson.ok).toBe(false);
+      expect(failedJson.notifications).toEqual({
+        sheets: "failed",
+        telegram: "failed",
+      });
+
+      // Now Apps Script returns an HTML login page (HTTP 200), while Telegram succeeds -> partial success (201)
+      fetchSpy.mockImplementation(async (url: string) => {
+        if (url === "https://example.test/sheets") {
+          return new Response("<!DOCTYPE html><html><body>Sign in</body></html>", {
+            status: 200,
+            headers: { "Content-Type": "text/html; charset=utf-8" },
+          });
+        }
+        return new Response(JSON.stringify({ ok: true, result: { message_id: 42 } }), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        });
+      });
+
+      // Retry with the SAME Idempotency-Key MUST NOT be blocked by cache from the failed attempt
+      const retryReq = new Request("http://localhost:3000/api/orders", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Idempotency-Key": key,
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const retryRes = await postOrder(retryReq);
+      expect(retryRes.status).toBe(201);
+      const retryJson = await retryRes.json();
+      expect(retryJson.ok).toBe(true);
+      expect(retryJson.notifications).toEqual({
+        sheets: "failed",
+        telegram: "sent",
+      });
+    } finally {
+      errorSpy.mockRestore();
+    }
+  });
 });

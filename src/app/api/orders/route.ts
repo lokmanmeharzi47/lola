@@ -20,6 +20,10 @@ const wilayas = wilayasData as Wilaya[];
 // Persistent deduplication is also supported downstream via `receipt.idempotencyKey` in Apps Script.
 const IDEMPOTENCY_TTL_MS = 15 * 60 * 1000;
 const recentOrders = new Map<string, { receipt: OrderReceipt; expiresAt: number }>();
+const inFlightOrders = new Map<
+  string,
+  Promise<{ ok: boolean; receipt: OrderReceipt; notifications: Awaited<ReturnType<typeof dispatchOrderNotifications>> }>
+>();
 
 function pruneExpiredKeys(now: number) {
   for (const [key, entry] of recentOrders.entries()) {
@@ -83,6 +87,30 @@ export async function POST(request: Request) {
     );
   }
 
+  const existingInFlight = inFlightOrders.get(idempotencyKey);
+  if (existingInFlight) {
+    const result = await existingInFlight;
+    if (!result.ok) {
+      return NextResponse.json(
+        {
+          ok: false,
+          errorCode: "serverError",
+          notifications: result.notifications,
+        },
+        { status: 502 }
+      );
+    }
+    return NextResponse.json(
+      {
+        ok: true,
+        deduplicated: true,
+        order: result.receipt,
+        notifications: result.notifications,
+      },
+      { status: 200 }
+    );
+  }
+
   const validation = validateAndCalculateOrder(body, catalog, wilayas);
   if (!validation.ok) {
     return NextResponse.json(
@@ -117,18 +145,54 @@ export async function POST(request: Request) {
     language: validated.language,
   };
 
-  recentOrders.set(idempotencyKey, {
-    receipt,
-    expiresAt: now + IDEMPOTENCY_TTL_MS,
-  });
+  const dispatchPromise = (async () => {
+    const notifications = await dispatchOrderNotifications(receipt);
+    const anyConfigured =
+      notifications.sheets !== "skipped" || notifications.telegram !== "skipped";
+    const anyDelivered =
+      notifications.sheets === "sent" || notifications.telegram === "sent";
+    const ok = !anyConfigured || anyDelivered;
 
-  const notifications = await dispatchOrderNotifications(receipt);
+    if (ok) {
+      recentOrders.set(idempotencyKey, {
+        receipt,
+        expiresAt: Date.now() + IDEMPOTENCY_TTL_MS,
+      });
+    } else {
+      console.error(
+        "[loladz] Order delivery failed on all configured channels:",
+        receipt.orderId,
+        notifications
+      );
+    }
+
+    return { ok, receipt, notifications };
+  })();
+
+  inFlightOrders.set(idempotencyKey, dispatchPromise);
+  let result: Awaited<typeof dispatchPromise>;
+  try {
+    result = await dispatchPromise;
+  } finally {
+    inFlightOrders.delete(idempotencyKey);
+  }
+
+  if (!result.ok) {
+    return NextResponse.json(
+      {
+        ok: false,
+        errorCode: "serverError",
+        notifications: result.notifications,
+      },
+      { status: 502 }
+    );
+  }
 
   return NextResponse.json(
     {
       ok: true,
       order: receipt,
-      notifications,
+      notifications: result.notifications,
     },
     { status: 201 }
   );
